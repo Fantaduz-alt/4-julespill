@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julekvelden 2026 – runde 3 🎄</title>
+<title>Julekvelden 2026 – runde 5 🎄</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -90,6 +90,42 @@ h2{font-size:30px;margin:8px 0 14px}
 .warn{color:var(--bad)}
 .rules{font-size:18px;color:var(--mut);max-width:620px;margin:0 auto;line-height:1.5}
 .bignum{font-size:90px;margin:10px 0}
+
+/* ===== animasjoner ===== */
+.av{background:radial-gradient(circle at 35% 30%,#fff5,#0000 60%);background-color:var(--red);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}}
+.in{animation:slideUp .55s cubic-bezier(.2,1.3,.5,1) backwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}
+@keyframes zoomIn{from{opacity:0;transform:scale(.2) rotate(-12deg)}60%{opacity:1;transform:scale(1.15) rotate(4deg)}}
+.zoom,.evcard,.emoji{animation:zoomIn .7s backwards}
+.bignum{display:inline-block;animation:spinBounce 1s backwards, bob 2.6s 1s ease-in-out infinite}
+@keyframes spinBounce{0%{transform:scale(0) rotate(-200deg)}70%{transform:scale(1.35) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.emoji span{display:inline-block;animation:wiggle 1.8s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(16px) scale(.5)}40%{opacity:1;transform:translateY(-8px) scale(1.4)}}
+.pts.gain{animation:floatUp .9s backwards}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.banner{font-size:40px;font-weight:900;margin:10px 0 4px;display:block}
+.banner.ok{color:var(--ok);animation:zoomIn .6s backwards}
+.banner.bad{color:var(--bad);animation:zoomIn .5s backwards, shake .6s .5s}
+@keyframes grow{from{width:0}}
+.bar{animation:grow 1.4s cubic-bezier(.2,1,.4,1) backwards}
+@keyframes drop{0%{opacity:0;transform:translateY(-320px) rotate(-20deg)}55%{opacity:1;transform:translateY(14px) rotate(6deg)}75%{transform:translateY(-8px)}}
+.pcol .who.reveal{animation:drop 1s backwards}
+.crown{font-size:50px;display:block;margin-bottom:-18px;animation:crown 1.2s ease-in-out infinite}
+@keyframes crown{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes drum{0%,100%{transform:none}25%{transform:rotate(-10deg) scale(1.12)}75%{transform:rotate(10deg) scale(1.12)}}
+.pcol .who.hidden .q{display:inline-block;animation:drum .35s infinite}
+.pblock{animation:slideUp .8s backwards}
+.sleigh{position:fixed;top:14%;left:100vw;font-size:44px;z-index:0;pointer-events:none;white-space:nowrap;animation:sleigh 13s linear forwards}
+@keyframes sleigh{0%{transform:translate(0,0)}25%{transform:translate(-32vw,-25px)}50%{transform:translate(-64vw,18px)}75%{transform:translate(-96vw,-18px)}100%{transform:translate(-135vw,0)}}
+#answered .who.yes .av{animation:pop .45s}
+.ev.new{animation:drop .9s backwards}
+#timer.urgent{animation:pulse .5s infinite alternate}
+.urgentbg{animation:flash 1s infinite}
+@keyframes flash{50%{box-shadow:inset 0 0 120px #d6453d55}}
+.pcard.chosen,.opt.chosen,.slot.chosen{animation:pop .35s}
 </style>
 </head>
 <body>
@@ -103,7 +139,11 @@ h2{font-size:30px;margin:8px 0 14px}
 const ROOM = 'julekveld-rsvr-k7q2m9xw-2026';          // PeerJS-ID for verten
 const PLAYERS = ['Erik','Tobias','Torjus','Thorbjørn','Henrik'];
 const ADMIN = 'Erik';
-const CHARS = [{e:'🎅',n:'Julenissen'},{e:'🤶',n:'Nissemor'},{e:'⛄',n:'Snømannen'},{e:'🦌',n:'Reinsdyret'},{e:'🧝',n:'Alven'}];
+const CHARS = [
+  {e:'🐻‍❄️',n:'Isbjørnen',c:'#5dade2'},{e:'🐧',n:'Pingvinen',c:'#34495e'},{e:'🦊',n:'Rødreven',c:'#e67e22'},
+  {e:'🐷',n:'Marsipangrisen',c:'#f1948a'},{e:'🦉',n:'Snøugla',c:'#7d6608'},{e:'🎄',n:'Juletreet',c:'#1e8449'},
+  {e:'⭐',n:'Julestjerna',c:'#b7950b'},{e:'🎁',n:'Gavepakken',c:'#8e44ad'},{e:'🧸',n:'Julebamsen',c:'#a04000'},
+  {e:'🧑‍🎄',n:'Julegjesten',c:'#c0392b'},{e:'🐿️',n:'Ekornet',c:'#6e2c00'},{e:'🦭',n:'Selungen',c:'#5d6d7e'}];
 const TEST = new URLSearchParams(location.search).has('test');
 const ICE = {iceServers:[
   {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
@@ -112,57 +152,58 @@ const ICE = {iceServers:[
   {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
 
 /* ====================== SPILLDATA (ikke kikk, Erik!) ====================== */
-const TL_ANCHOR = {t:'Diktet «\'Twas the Night Before Christmas» blir publisert', y:1823};
+const TL_ANCHOR = {t:'En avis viser dronning Victoria og prins Albert rundt juletreet – og trenden sprer seg', y:1848};
 const TL_EVENTS = [
-  {t:'Tegneren Thomas Nast tegner julenissen for første gang i Harper\'s Weekly', y:1863},
-  {t:'Verdens første «varehusnisse» tar imot barn i en butikk i USA', y:1890},
-  {t:'Det første julemerket selges i Danmark', y:1904},
-  {t:'Det hvite hus tenner sitt første nasjonale juletre', y:1923},
-  {t:'Den britiske kongen holder sin første juletale på radio', y:1932},
-  {t:'Rockefeller Center holder sin første offisielle juletretenning', y:1933},
-  {t:'Sangen «Santa Claus Is Comin\' to Town» blir lansert', y:1934},
-  {t:'Dr. Seuss gir ut boka om Grinchen', y:1957},
-  {t:'TV-filmen om Rudolf med rød mule (dukkeanimasjon) vises første gang', y:1964},
-  {t:'«A Charlie Brown Christmas» vises første gang på TV', y:1965},
-  {t:'«Alene hjemme 2: Forlatt i New York» har premiere', y:1992},
-  {t:'«Jul på Månetoppen» går som NRK-julekalender', y:2002},
-  {t:'Animasjonsfilmen «Polarekspressen» har premiere', y:2004},
-  {t:'Netflix-filmen «Klaus» har premiere', y:2019},
+  {t:'Frelsesarmeen setter ut sin første julegryte (i San Francisco)', y:1891},
+  {t:'Filmen «It\'s a Wonderful Life» har premiere', y:1946},
+  {t:'Brenda Lee spiller inn «Rockin\' Around the Christmas Tree»', y:1958},
+  {t:'Paul McCartney slipper «Wonderful Christmastime»', y:1979},
+  {t:'Chris Rea slipper «Driving Home for Christmas»', y:1986},
+  {t:'«Muppets juleeventyr» har premiere', y:1992},
+  {t:'Filmen «Elf» har premiere', y:2003},
+  {t:'Coldplay slipper «Christmas Lights»', y:2010},
 ];
-const TL_ROUNDS = 7;
+const TL_ROUNDS = 6;
 const GAMES = [
   {id:'timeline', title:'Juletidslinjen', icon:'📜', time:30,
-   rules:'«Rett skal være rett»-style – tredje utgave, helt nye hendelser! Plasser hendelsen riktig på tidslinja. Riktig gir 100 poeng.'},
+   rules:'«Rett skal være rett»-style – fjerde utgave! Mye musikk og film denne gangen. Plasser hendelsen riktig på tidslinja. Riktig gir 100 poeng.'},
   {id:'quiz', title:'Julequiz', icon:'❓', time:20,
-   rules:'Juletradisjoner fra fjern og nær. Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
+   rules:'Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
    items:[
-    {q:'Hva heter den norske skikken med å gå utkledd fra dør til dør i romjula?', a:['Lussing','Julebukk','Nisseslep','Juleløp'], c:1},
-    {q:'I hvilket land setter barna fram skoene sine til Sinterklaas?', a:['Frankrike','Polen','Nederland','Italia'], c:2},
-    {q:'Hva heter heksa som kommer med gaver til italienske barn 6. januar?', a:['Befana','Baba Jaga','Strega Nona','Lucia'], c:0},
-    {q:'Hva heter den tradisjonelle italienske julekaka?', a:['Stollen','Panettone','Tiramisu','Bûche de Noël'], c:1},
-    {q:'Hvilken dato er trettendedagen?', a:['31. desember','1. januar','6. januar','13. januar'], c:2},
-    {q:'Hvilken fugl er den klassiske julemiddagen i England?', a:['And','Kylling','Fasan','Kalkun'], c:3},
+    {q:'Hva kalles den svenske julebuffeten?', a:['Smörgåsbord','Julbord','Fika','Kräftskiva'], c:1},
+    {q:'Hva får tradisjonelt den som finner mandelen i riskremen?', a:['En marsipangris','En sjokoladenisse','Et pengestykke','Fri for oppvasken'], c:0},
+    {q:'I hvilket land er det tradisjon å gi hverandre bøker på julaften og lese hele kvelden?', a:['Finland','Danmark','Island','Irland'], c:2},
+    {q:'Hvilken fisk står på julebordet i Polen og Tsjekkia – og bor gjerne i badekaret noen dager først?', a:['Torsk','Karpe','Laks','Sild'], c:1},
+    {q:'Hva feiret man trolig opprinnelig med den norrøne julefeiringen?', a:['Høsten','Vintersolverv / midtvinter','Nyttår','Vårjevndøgn'], c:1},
    ]},
   {id:'tf', title:'Sant eller usant?', icon:'🤥', time:15,
-   rules:'Juleskrøner eller fakta? Svar «Sant» eller «Usant». Riktig gir 100 poeng, pluss opptil 50 for å være rask.',
+   rules:'Juleskrøner eller fakta? Riktig gir 100 poeng, pluss opptil 50 for å være rask.',
    items:[
-    {q:'Det er fortsatt forbudt ved lov å spise «mince pies» i England på første juledag.', c:1},
-    {q:'Før han fikk navnet Rudolf, vurderte skaperen å kalle reinsdyret Rollo eller Reginald.', c:0},
-    {q:'Reinsdyrhunner beholder geviret gjennom vinteren, mens hannene feller sitt – så nissens reinsdyr er trolig hunner.', c:0},
-    {q:'Julenissen har sitt eget postnummer i Canada: H0H 0H0.', c:0},
-    {q:'Julestjerne-planten kommer opprinnelig fra Brasil.', c:1},
-    {q:'«Jingle Bells» var den første sangen som ble spilt i verdensrommet.', c:0},
-    {q:'I Norge er første juledag den store gavedagen.', c:1},
+    {q:'«Stille natt» ble første gang framført akkompagnert av gitar, ikke orgel.', c:0},
+    {q:'Puritanerne forbød julefeiring i England på 1600-tallet.', c:0},
+    {q:'Bærene på misteltein er giftige.', c:0},
+    {q:'Juletreet i Rockefeller Center blir kastet etter jul.', c:1},
+    {q:'Rudolf var med blant reinsdyrene i det klassiske nissediktet fra 1823.', c:1},
+    {q:'Det finnes flere tamrein enn mennesker i Finnmark.', c:0},
+   ]},
+  {id:'emoji', title:'Emoji-julefilm', icon:'🎬', time:20,
+   rules:'Den er tilbake! Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
+   items:[
+    {q:'🐾💦🌙🍗👹🎄', a:['Critters','Ghostbusters','Gremlins','Beetlejuice'], c:2},
+    {q:'🧔⬇️🏠🧥➡️🎅', a:['Fred Claus','The Santa Clause','Arthur Christmas','Bad Santa'], c:1},
+    {q:'🏠💡💡💡⚡🐿️🎄', a:['National Lampoon\'s Christmas Vacation','Home Alone','Jingle All the Way','Elf'], c:0},
+    {q:'👬🎅🙄🏭🎁', a:['Step Brothers','Arthur Christmas','Fred Claus','The Holiday'], c:2},
+    {q:'🔵👹⛰️🎄📺🇳🇴', a:['Jul i Skomakergata','Jul på Månetoppen','Snøfall','Jul i Blåfjell'], c:3},
+    {q:'👹🐐⛓️🎄😱🏠', a:['Krampus','The Grinch','Gremlins','Black Christmas'], c:0},
    ]},
   {id:'who', title:'Hvem av oss?', icon:'🗳️', time:20,
    rules:'Ingen fasit – gutta bestemmer! Stem på den som passer best. Stemmer du som flertallet, får du 100 poeng.',
    items:[
-    {q:'Hvem kjøper julegavene sine på lille julaften?'},
-    {q:'Hvem blir først til å sovne på sofaen etter julemiddagen?'},
-    {q:'Hvem spiser flest pepperkaker i desember?'},
-    {q:'Hvem ville vært den beste julenissen på et barneselskap?'},
-    {q:'Hvem ville overlevd lengst i en snøstorm på fjellet?'},
-    {q:'Hvem pynter mest til jul?'},
+    {q:'Hvem har den styggeste julegenseren?'},
+    {q:'Hvem er mest sannsynlig til å glemme en julegave?'},
+    {q:'Hvem synger høyest på julebordet?'},
+    {q:'Hvem ville vunnet en pepperkakehus-konkurranse?'},
+    {q:'Hvem ville gitt den mest gjennomtenkte julegaven?'},
    ]},
 ];
 const RANKPTS = [100,60,30,15,10];
@@ -176,7 +217,7 @@ const fmt = n => Number(n).toLocaleString('nb-NO');
 const TF = ['Sant','Usant'];
 function itemOf(st,g,q){const G=GAMES[g]; if(G.id==='timeline') return TL_EVENTS[st.tlOrder[q]]; const it=G.items[q]; return G.id==='tf' ? Object.assign({a:TF}, it) : it;}
 function countOf(st,g){const G=GAMES[g]; return G.id==='timeline' ? st.tlOrder.length : G.items.length}
-function avatar(name,cls=''){const c=S&&S.avatars?CHARS[S.avatars[name]]:null; return `<span class="av ${cls}" title="${c?esc(c.n):''}">${c?c.e:'❔'}</span>`}
+function avatar(name,cls=''){const c=S&&S.avatars?CHARS[S.avatars[name]]:null; const d=(PLAYERS.indexOf(name)*0.37).toFixed(2); return `<span class="av ${cls}" style="animation-delay:-${d}s;${c?'background-color:'+c.c:''}" title="${c?esc(c.n):''}">${c?c.e:'❔'}</span>`}
 
 /* ====================== TILSTAND ====================== */
 let me = store.getItem('rsvr-me');
@@ -260,9 +301,9 @@ function startClientNet(onMsg, onStatus, onOpen){
 /* ====================== VERT (Eriks nettleser) ====================== */
 const connName = {}, lastSeen = {};
 function newState(){
-  const av = shuffle([0,1,2,3,4]); const avatars = {};
+  const av = shuffle(CHARS.map((_,i)=>i)); const avatars = {};
   PLAYERS.forEach((p,i) => avatars[p] = av[i]);
-  return {v:3, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
+  return {v:5, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
     tlOrder: shuffle(TL_EVENTS.map((_,i)=>i)).slice(0,TL_ROUNDS), placed:[TL_ANCHOR],
     answers:{}, results:null, deadline:0, qStart:0, podium:0, lastPlaced:null};
 }
@@ -276,7 +317,7 @@ function hostDropConn(cid){ delete connName[cid]; delete lastSeen[cid]; if(isHos
 function stateMsg(){ return {t:'state', s:S, online:onlineNames(), rem: S.phase==='question' ? S.deadline-Date.now() : 0}; }
 function broadcastState(){ if(net) net.broadcast(stateMsg()); }
 function changed(){
-  try{ store.setItem('rsvr-host-v3', JSON.stringify(S)); }catch(e){}
+  try{ store.setItem('rsvr-host-v5', JSON.stringify(S)); }catch(e){}
   broadcastState(); online = onlineNames();
   if(S.phase==='question') localDeadline = S.deadline;
   render();
@@ -358,8 +399,8 @@ function hostTick(){
 function becomeHost(){
   if(net && net.destroy) net.destroy();
   isHost = true;
-  try{ S = JSON.parse(store.getItem('rsvr-host-v3')); }catch(e){ S = null; }
-  if(!S || S.v!==3) S = newState();
+  try{ S = JSON.parse(store.getItem('rsvr-host-v5')); }catch(e){ S = null; }
+  if(!S || S.v!==5) S = newState();
   addJoined(ADMIN);
   connStatus = 'starting';
   net = startHostNet(hostOnMsg, () => { connStatus='ok'; render(); broadcastState(); }, k => { connStatus=k; render(); });
@@ -422,7 +463,9 @@ function render(){
   if(k !== lastKey){
     const prevPodium = lastKey.startsWith('podium');
     lastKey = k; $('#main').innerHTML = mainHTML();
-    if(S && S.phase==='podium' && S.podium>=S.joined.length && S.joined.length) confetti();
+    if(S && S.phase==='podium' && S.podium>=S.joined.length && S.joined.length) confetti(90);
+    if(S && S.phase==='reveal' && S.results && S.results[me] && S.results[me].ok) setTimeout(()=>confetti(25), 300);
+    document.body.classList.remove('urgentbg');
     const inp = $('#numin'); if(inp) inp.focus();
   }
   renderStatus();
@@ -443,8 +486,8 @@ function mainHTML(){
   const G = GAMES[S.g];
   switch(S.phase){
     case 'lobby': return lobbyHTML();
-    case 'intro': return `<p class="pill">Spill ${S.g+1} av ${GAMES.length}</p><div class="bignum">${G.icon}</div><h1>${esc(G.title)}</h1>
-      <p class="rules">${esc(G.rules)}</p><p class="sub" style="margin-top:20px">${countOf(S,S.g)} runder · ${G.time} sekunder per runde</p>
+    case 'intro': return `<p class="pill">Spill ${S.g+1} av ${GAMES.length}</p><div class="bignum">${G.icon}</div><h1 class="zoom" style="animation-delay:.3s">${esc(G.title)}</h1>
+      <p class="rules in d5">${esc(G.rules)}</p><p class="sub" style="margin-top:20px">${countOf(S,S.g)} runder · ${G.time} sekunder per runde</p>
       ${me===ADMIN?'':'<p class="sub">Venter på at Erik starter første runde…</p>'}`;
     case 'question': return questionHTML();
     case 'reveal': return revealHTML();
@@ -462,8 +505,8 @@ function pickHTML(){
 function lobbyHTML(){
   const c = CHARS[S.avatars[me]];
   return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hei ${esc(me)}! I kveld er du <b>${c.e} ${esc(c.n)}</b>.</p>
-   <div class="grid5">${PLAYERS.map(p => `<div class="pcard" style="cursor:default">${avatar(p, online.includes(p)?'':'off')}<span>${esc(p)}</span><small>${online.includes(p)?'er her ✔':'ikke her'}</small></div>`).join('')}</div>
-   <p class="sub">4 minispill: ${GAMES.map(g=>g.icon+' '+esc(g.title)).join(' · ')}</p>
+   <div class="grid5">${PLAYERS.map((p,i) => `<div class="pcard in d${i+1}" style="cursor:default">${avatar(p, online.includes(p)?'':'off')}<span>${esc(p)}</span><small>${online.includes(p)?'er her ✔':'ikke her'}</small></div>`).join('')}</div>
+   <p class="sub">${GAMES.length} minispill: ${GAMES.map(g=>g.icon+' '+esc(g.title)).join(' · ')}</p>
    <p class="sub">${me===ADMIN ? 'Del lenken med gutta. Når alle er inne, trykk «Start» nede til høyre.' : 'Venter på at Erik starter…'}</p>`;
 }
 function questionHTML(){
@@ -481,15 +524,15 @@ function questionHTML(){
     tl += `<button class="slot ${mine===n?'chosen':''}" data-act="ans" data-v="${n}" ${locked?'disabled':''}>⬆ Plasser her</button>`;
     body = `<p class="sub">Hvor på tidslinja hører denne hjemme?</p><div class="evcard">${esc(it.t)}</div><div class="tl">${tl}</div>`;
   } else if(G.id==='closest'){
-    body = `<div class="qtext">${esc(it.q)}</div>` + (locked
+    body = `<div class="qtext in">${esc(it.q)}</div>` + (locked
       ? `<div class="answer">Ditt svar: ${fmt(mine)} ${esc(it.unit)}</div>`
       : `<div class="numrow"><input id="numin" inputmode="numeric" autocomplete="off" placeholder="Ditt tall"><span>${esc(it.unit)}</span><button class="btn" data-act="num">Svar</button></div>`);
   } else if(G.id==='who'){
-    body = `<div class="qtext">${esc(it.q)}</div><div class="grid5">${S.joined.map(n=>{ const v=PLAYERS.indexOf(n);
-      return `<button class="pcard ${mine===v?'chosen':''}" style="${locked&&mine!==v?'opacity:.4;cursor:default':''}${mine===v?';border-color:var(--gold);outline:4px solid var(--gold)':''}" data-act="ans" data-v="${v}" ${locked?'disabled':''}>${avatar(n)}<span>${esc(n)}</span></button>`; }).join('')}</div>`;
+    body = `<div class="qtext in">${esc(it.q)}</div><div class="grid5">${S.joined.map((n,i)=>{ const v=PLAYERS.indexOf(n);
+      return `<button class="pcard in d${i+1} ${mine===v?'chosen':''}" style="${locked&&mine!==v?'opacity:.4;cursor:default':''}${mine===v?';border-color:var(--gold);outline:4px solid var(--gold)':''}" data-act="ans" data-v="${v}" ${locked?'disabled':''}>${avatar(n)}<span>${esc(n)}</span></button>`; }).join('')}</div>`;
   } else {
-    body = (G.id==='emoji' ? `<p class="sub">Hvilken julefilm er dette?</p><div class="emoji">${it.q}</div>` : `<div class="qtext">${esc(it.q)}</div>`)
-      + `<div class="opts">${it.a.map((a,i)=>`<button class="opt o${G.id==='tf'?(i?0:3):i} ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}>${esc(a)}</button>`).join('')}</div>`;
+    body = (G.id==='emoji' ? `<p class="sub">Hvilken julefilm er dette?</p><div class="emoji">${[...new Intl.Segmenter().segment(it.q)].map((x,i)=>`<span style="animation-delay:-${i*0.3}s">${x.segment}</span>`).join('')}</div>` : `<div class="qtext in">${esc(it.q)}</div>`)
+      + `<div class="opts">${it.a.map((a,i)=>`<button class="opt in d${i+1} o${G.id==='tf'?(i?0:3):i} ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}>${esc(a)}</button>`).join('')}</div>`;
   }
   return head + body + (locked?'<div class="done">✔ Svar registrert – venter på de andre…</div>':'') + '<div id="answered"></div>';
 }
@@ -513,19 +556,23 @@ function revealHTML(){
       <div class="answer">${top3.length ? 'Gutta har talt: '+top3.map(n=>avatar(n,'sm')+' '+esc(n)).join(' &amp; ') : 'Ingen stemte!'}</div>
       <div class="grid5" style="margin:0 0 18px">${S.joined.map(n=>`<div class="pcard" style="cursor:default;width:120px">${avatar(n)}<span>${esc(n)}</span><small>${tally[PLAYERS.indexOf(n)]||0} stemme(r)</small></div>`).join('')}</div>`;
   } else {
-    top = (G.id==='emoji'?`<div class="emoji">${it.q}</div>`:`<div class="qtext" style="font-size:22px">${esc(it.q)}</div>`)+`<div class="answer">Riktig svar: ${esc(it.a[it.c])}</div>`;
+    top = (G.id==='emoji'?`<div class="emoji">${[...new Intl.Segmenter().segment(it.q)].map((x,i)=>`<span style="animation-delay:-${i*0.3}s">${x.segment}</span>`).join('')}</div>`:`<div class="qtext" style="font-size:22px">${esc(it.q)}</div>`)+`<div class="answer">Riktig svar: ${esc(it.a[it.c])}</div>`;
   }
-  const rows = S.joined.slice().sort((a,b)=>(R[b]?.pts||0)-(R[a]?.pts||0)).map(n => { const r = R[n]||{v:null,pts:0};
-    return `<div class="rrow">${avatar(n,'sm')}<span class="nm">${esc(n)}</span><span class="ans">${esc(answerText(G,it,r))}</span><span class="pts ${r.pts?'':'zero'}">+${r.pts}</span></div>`; }).join('');
+  const rows = S.joined.slice().sort((a,b)=>(R[b]?.pts||0)-(R[a]?.pts||0)).map((n,i) => { const r = R[n]||{v:null,pts:0};
+    return `<div class="rrow in" style="animation-delay:${.4+i*.15}s">${avatar(n,'sm')}<span class="nm">${esc(n)}</span><span class="ans">${esc(answerText(G,it,r))}</span><span class="pts ${r.pts?'gain':'zero'}" style="animation-delay:${.7+i*.15}s">+${r.pts}</span></div>`; }).join('');
+  const mr = R[me], k = S.q;
+  const okTxt = G.id==='who' ? ['Du tenker som gutta! 👍','Flertallet er enig! 🙌','Helt på bølgelengde! 📡'] : ['Riktig! 🎉','Knallbra! 🔥','Rett skal være rett! ✅','Juleglede! 🎅'];
+  const badTxt = G.id==='who' ? ['Du står alene! 🙈','Ingen var enig… 🤷','Bom på gutta! 💥'] : ['Æsj! 😬','Bom! 💥','Nesten… 🙈','Kull i strømpa! 🪨'];
+  const banner = !mr || !S.joined.includes(me) ? '' : mr.v===null||mr.v===undefined ? `<div class="banner bad">For treg! ⏰</div>` : mr.ok ? `<div class="banner ok">${okTxt[k%okTxt.length]}</div>` : `<div class="banner bad">${badTxt[k%badTxt.length]}</div>`;
   const last = S.q+1>=countOf(S,S.g);
-  return `<p class="pill">${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</p>${top}<div class="res">${rows}</div>
+  return `<p class="pill">${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</p>${banner}${top}<div class="res">${rows}</div>
     ${me!==ADMIN?`<p class="sub" style="margin-top:20px">${last?'Det var siste runde i dette spillet!':'Venter på neste runde…'}</p>`:''}`;
 }
 function scoreHTML(){
   const arr = S.joined.slice().sort((a,b)=>S.scores[b]-S.scores[a]); const max = Math.max(1, ...arr.map(n=>S.scores[n]));
   return `<p class="pill">Etter spill ${S.g+1} av ${GAMES.length}</p><h1>📊 Stillingen</h1><div class="res">${arr.map((n,i)=>`
-    <div class="rrow"><span style="font-weight:800;width:26px">${i+1}.</span>${avatar(n,'sm')}<span class="nm">${esc(n)}</span>
-    <span class="ans"><div class="bar" style="width:${Math.round(100*S.scores[n]/max)}%"></div></span><span class="pts">${S.scores[n]}</span></div>`).join('')}</div>
+    <div class="rrow in" style="animation-delay:${i*.15}s"><span style="font-weight:800;width:26px">${i+1}.</span>${avatar(n,'sm')}<span class="nm">${esc(n)}</span>
+    <span class="ans"><div class="bar" style="animation-delay:${.3+i*.15}s;width:${Math.round(100*S.scores[n]/max)}%"></div></span><span class="pts">${S.scores[n]}</span></div>`).join('')}</div>
     <p class="sub" style="margin-top:20px">Neste: ${GAMES[S.g+1].icon} ${esc(GAMES[S.g+1].title)}</p>`;
 }
 function podiumHTML(){
@@ -534,7 +581,7 @@ function podiumHTML(){
   const shown = p => asc.indexOf(p) < S.podium;
   const place = p => 1 + S.joined.filter(x => S.scores[x] > S.scores[p]).length;
   const who = p => !p ? '' : shown(p)
-    ? `<div class="who reveal">${avatar(p,'lg')}<span class="nm">${esc(p)}</span><span class="sc">${S.scores[p]} poeng</span></div>`
+    ? `<div class="who reveal">${place(p)===1 && S.podium>=n ? '<span class="crown">👑</span>' : ''}${avatar(p,'lg')}<span class="nm">${esc(p)}</span><span class="sc">${S.scores[p]} poeng</span></div>`
     : `<div class="who hidden"><span class="q">❔</span></div>`;
   const col = (p, cls, label) => `<div class="pcol">${who(p)}<div class="pblock ${cls}">${p && shown(p) ? place(p) : label}</div></div>`;
   const rest = desc.slice(3).map(p => shown(p) ? `<div class="rrow reveal" style="min-width:220px">${avatar(p,'sm')}<span class="nm">${place(p)}. ${esc(p)}</span><span class="pts">${S.scores[p]}</span></div>` : `<div class="rrow" style="min-width:220px;opacity:.4">❔ ${desc.indexOf(p)+1}. plass</div>`).join('');
@@ -546,7 +593,7 @@ function podiumHTML(){
 }
 function renderStatus(){
   const t = $('#timer');
-  if(t && S && S.phase==='question'){ const r = Math.max(0, Math.ceil((localDeadline-Date.now())/1000)); t.textContent = r+'s'; t.classList.toggle('urgent', r<=5); }
+  if(t && S && S.phase==='question'){ const r = Math.max(0, Math.ceil((localDeadline-Date.now())/1000)); t.textContent = r+'s'; t.classList.toggle('urgent', r<=5); document.body.classList.toggle('urgentbg', r<=5 && r>0 && myAnswer()===null); } else document.body.classList.remove('urgentbg');
   const a = $('#answered');
   if(a && S && S.phase==='question'){
     const html = S.joined.map(n => `<div class="who ${S.answers[n]?'yes':''}">${avatar(n,'sm'+(online.includes(n)?'':' off'))}<span>${esc(n)}</span></div>`).join('');
@@ -571,9 +618,9 @@ function renderAdmin(){
     <button class="btn ghost" data-act="reset">${confirmReset?'Sikker? Trykk igjen for å nullstille':'Nullstill'}</button>
     ${label?`<button class="btn" data-act="next">${esc(label)}</button>`:''}</div>`;
 }
-function confetti(){
+function confetti(N=60){
   const em = ['🎉','✨','⭐','🎊','❄️','🎄'];
-  for(let i=0;i<60;i++){ const s=document.createElement('span'); s.className='conf'; s.textContent=em[i%em.length];
+  for(let i=0;i<N;i++){ const s=document.createElement('span'); s.className='conf'; s.textContent=em[i%em.length];
     s.style.left=Math.random()*100+'vw'; s.style.animationDelay=Math.random()*2+'s'; s.style.animationDuration=(2.5+Math.random()*2)+'s';
     document.body.appendChild(s); setTimeout(()=>s.remove(), 7000); }
 }
@@ -596,6 +643,8 @@ function submitNum(){
   answer(v);
 }
 setInterval(renderStatus, 250);
+function sleigh(){ const d=document.createElement('div'); d.className='sleigh'; d.textContent='🦌🦌🦌🛷🎅✨'; document.body.appendChild(d); setTimeout(()=>d.remove(), 14000); }
+setTimeout(sleigh, 4000); setInterval(sleigh, 45000);
 
 /* snø */
 (function(){ const s=$('#snow'); for(let i=0;i<40;i++){ const f=document.createElement('span'); f.textContent=Math.random()<.5?'❄':'•';
