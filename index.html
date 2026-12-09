@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julekvelden 2026 – runde 5 🎄</title>
+<title>Julekvelden 2026 – runde 6 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -126,10 +127,89 @@ h2{font-size:30px;margin:8px 0 14px}
 .urgentbg{animation:flash 1s infinite}
 @keyframes flash{50%{box-shadow:inset 0 0 120px #d6453d55}}
 .pcard.chosen,.opt.chosen,.slot.chosen{animation:pop .35s}
+
+/* ===================== SPENSTIG GRAFIKK ===================== */
+:root{--gold:#ffd23f;--red:#ff4d4d;--ok:#3ddc84;--bad:#ff5e57;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+body{font-family:'Nunito',system-ui,sans-serif;background:#071526}
+h1,h2,.qtext,.answer,.banner,.btn,.opt,.pcard,.evcard,.winner,.pblock,#timer,.pill,.rrow .nm,.rrow .pts{font-family:'Fredoka','Nunito',system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#173a5e 0%,#0b2240 45%,#050d1c 100%)}
+.aurora{position:absolute;width:70vw;height:45vh;filter:blur(70px);opacity:.45;border-radius:50%;mix-blend-mode:screen}
+.a1{background:#2ef2a0;top:-10vh;left:-10vw;animation:aur1 18s ease-in-out infinite alternate}
+.a2{background:#7b5cff;top:0;right:-15vw;animation:aur2 22s ease-in-out infinite alternate}
+.a3{background:#00d1ff;top:10vh;left:25vw;opacity:.25;animation:aur1 26s ease-in-out infinite alternate-reverse}
+@keyframes aur1{to{transform:translate(20vw,8vh) scale(1.3) rotate(15deg)}}
+@keyframes aur2{to{transform:translate(-25vw,10vh) scale(1.2) rotate(-12deg)}}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+#hills{position:fixed;left:0;bottom:0;width:100%;height:16vh;z-index:0;pointer-events:none}
+#lights{position:fixed;top:-6px;left:0;right:0;height:34px;z-index:3;display:flex;justify-content:space-around;pointer-events:none;border-top:2px solid #1b1b1b55}
+#lights b{width:13px;height:20px;border-radius:50% 50% 45% 45%;margin-top:8px;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:blink 1.2s ease-in-out infinite alternate;position:relative}
+#lights b::before{content:"";position:absolute;top:-5px;left:3px;width:7px;height:6px;background:#333;border-radius:2px}
+#lights b:nth-child(odd){margin-top:12px}
+@keyframes blink{from{opacity:.35;box-shadow:0 0 4px 1px var(--c)}to{opacity:1}}
+header{padding-top:30px}
+#main{padding-top:4px}
+h1{font-size:54px;font-weight:700;background:linear-gradient(180deg,#fff6c9,#ffd23f 55%,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #0007) drop-shadow(0 0 22px #ffd23f55);letter-spacing:.5px}
+.sub{color:#c9d8ea}
+.pill{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);color:#e6f0ff;font-weight:600;padding:6px 16px}
+.av{border:3px solid #fff;box-shadow:0 6px 16px #0006, inset 0 -6px 12px #0003;overflow:hidden;padding:0}
+.av svg{width:100%;height:100%;display:block}
+.av .qm{font:700 30px Fredoka,sans-serif;color:#fff}
+.av.sm{width:42px;height:42px;border-width:2px}
+.av.lg{width:120px;height:120px;border-width:5px}
+.av.xl{width:140px;height:140px;border-width:5px;animation:bob 2.6s ease-in-out infinite, glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 8px #ffd23f33,0 0 40px #ffd23f88}}
+.pcard,.rrow,.box{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 10px 30px #0004}
+.pcard{border-radius:24px}
+.pcard:hover{border-color:var(--gold);box-shadow:0 0 0 3px #ffd23f55,0 14px 30px #0006}
+.rrow{border-radius:18px}
+.btn{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3b2300;border-radius:16px;box-shadow:0 6px 0 #b7791f,0 10px 20px #0005;transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b7791f}
+.btn.ghost{background:transparent;box-shadow:none}
+.opts{gap:16px}
+.opt{display:flex;align-items:center;gap:14px;justify-content:flex-start;text-align:left;padding:24px 20px;border-radius:20px;font-size:23px;box-shadow:0 7px 0 #0005,0 12px 24px #0004;transition:transform .1s, box-shadow .1s}
+.opt:active:not(:disabled){transform:translateY(6px);box-shadow:0 1px 0 #0005}
+.opt .shape{font-size:26px;width:42px;height:42px;border-radius:12px;background:#0003;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.o0{background:linear-gradient(135deg,#ff6b6b,#e03131)}.o1{background:linear-gradient(135deg,#4dabf7,#1c7ed6)}
+.o2{background:linear-gradient(135deg,#ffd43b,#f59f00);color:#3b2300}.o3{background:linear-gradient(135deg,#51cf66,#2b8a3e)}
+.opt:disabled{filter:saturate(.25) brightness(.6)}
+.opt.chosen{filter:none;outline:4px solid #fff;outline-offset:3px}
+.qhead{font-weight:700}
+.ring{position:relative;width:76px;height:76px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .track{stroke:#ffffff22}
+#ringfg{stroke:#3ddc84;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear, stroke .3s}
+#timer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;min-width:0;color:#fff;text-align:center}
+#timer.urgent{color:var(--bad)}
+.qtext{font-size:32px;text-shadow:0 3px 0 #0006}
+.evcard{background:linear-gradient(135deg,#ff6b6b,#c92a2a);border:4px solid #fff;border-radius:22px;box-shadow:0 10px 0 #7a1717,0 18px 40px #0006;font-family:Fredoka,Nunito,system-ui,sans-serif}
+.ev{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.ev b{font-family:Fredoka,Nunito,system-ui,sans-serif;color:var(--gold)}
+.slot{border-color:#ffffff44;border-radius:14px;font-weight:700}
+.slot:hover:not(:disabled){transform:scale(1.02)}
+.answer{color:var(--gold);font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:30px;text-shadow:0 0 20px #ffd23f66}
+.banner{font-size:52px;text-shadow:0 5px 0 #0006}
+.emoji{font-size:78px;filter:drop-shadow(0 6px 10px #0007)}
+.numrow input{border-radius:16px;background:#0006}
+.bar{height:18px;border-radius:9px;background:linear-gradient(90deg,#3ddc84,#ffd23f,#ff4d4d);box-shadow:0 0 12px #ffd23f55}
+.rrow .pts{color:var(--ok);text-shadow:0 0 12px #3ddc8466}
+.podium{position:relative}
+.podium::before{content:"";position:absolute;left:50%;top:-40px;width:700px;height:700px;margin-left:-350px;background:conic-gradient(from 0deg,#ffd23f22 0 10deg,transparent 10deg 30deg,#ffd23f22 30deg 40deg,transparent 40deg 60deg,#ffd23f22 60deg 70deg,transparent 70deg 90deg,#ffd23f22 90deg 100deg,transparent 100deg 120deg,#ffd23f22 120deg 130deg,transparent 130deg 150deg,#ffd23f22 150deg 160deg,transparent 160deg 180deg,#ffd23f22 180deg 190deg,transparent 190deg 210deg,#ffd23f22 210deg 220deg,transparent 220deg 240deg,#ffd23f22 240deg 250deg,transparent 250deg 270deg,#ffd23f22 270deg 280deg,transparent 280deg 300deg,#ffd23f22 300deg 310deg,transparent 310deg 330deg,#ffd23f22 330deg 340deg,transparent 340deg);border-radius:50%;animation:spin 30s linear infinite;z-index:-1;-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pblock{border-radius:18px 18px 0 0;box-shadow:inset 0 6px 0 #fff6,0 12px 30px #0006;font-family:Fredoka,Nunito,system-ui,sans-serif}
+.p1{background:linear-gradient(180deg,#fff1a8,#ffd23f 40%,#e0a100)}
+.p2{background:linear-gradient(180deg,#ffffff,#d7dde4 40%,#9aa5b1)}
+.p3{background:linear-gradient(180deg,#ffd7b0,#e8964f 40%,#b05f1e)}
+.winner{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:44px;text-shadow:0 0 30px #ffd23f99}
+#adminbar{background:rgba(20,8,10,.75);backdrop-filter:blur(14px);border-top:1px solid #ffd23f88;box-shadow:0 -10px 30px #0006}
+.bignum{font-size:110px;filter:drop-shadow(0 10px 20px #0008)}
+.sleigh{font-size:50px;filter:drop-shadow(0 0 10px #fff8)}
+#snow span{text-shadow:0 0 6px #fff}
 </style>
 </head>
 <body>
-<div id="snow"></div>
+<div id="sky"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div id="stars"></div></div><div id="lights"></div><div id="snow"></div><svg id="hills" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 90 Q180 30 360 80 T720 70 T1080 60 T1440 80 V160 H0Z" fill="#dfeaf5" opacity=".18"/><path d="M0 120 Q240 70 480 110 T960 100 T1440 110 V160 H0Z" fill="#eef4fa" opacity=".3"/></svg>
 <header><div id="conn"></div><div class="me" id="mebox"></div></header>
 <div id="main"></div>
 <div id="adminbar"></div>
@@ -139,11 +219,78 @@ h2{font-size:30px;margin:8px 0 14px}
 const ROOM = 'julekveld-rsvr-k7q2m9xw-2026';          // PeerJS-ID for verten
 const PLAYERS = ['Erik','Tobias','Torjus','Thorbjørn','Henrik'];
 const ADMIN = 'Erik';
+/* ===== Egne tegnefilm-julefigurer (SVG) ===== */
+const _E = (y=52,dx=11,r=5) => `<g><circle cx="${50-dx}" cy="${y}" r="${r}" fill="#1d1d1f"/><circle cx="${50+dx}" cy="${y}" r="${r}" fill="#1d1d1f"/><circle cx="${48.3-dx}" cy="${y-1.8}" r="${r*.38}" fill="#fff"/><circle cx="${48.3+dx}" cy="${y-1.8}" r="${r*.38}" fill="#fff"/></g>`;
+const _C = (y=62,dx=19,c='#ff7b7b') => `<ellipse cx="${50-dx}" cy="${y}" rx="5.5" ry="3.5" fill="${c}" opacity=".55"/><ellipse cx="${50+dx}" cy="${y}" rx="5.5" ry="3.5" fill="${c}" opacity=".55"/>`;
+const _M = (y=66,w=8,d=8) => `<path d="M${50-w} ${y} Q50 ${y+d} ${50+w} ${y}" stroke="#1d1d1f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const _O = (y=67) => `<ellipse cx="50" cy="${y}" rx="5" ry="6" fill="#5a1a1a"/><ellipse cx="50" cy="${y+3}" rx="3" ry="2.2" fill="#ff8f8f"/>`;
+const _svg = inner => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const ART = {
+ nisse: _svg(`<circle cx="50" cy="56" r="25" fill="#ffd8b5"/>
+   <path d="M22 58 Q24 96 50 97 Q76 96 78 58 Q70 74 50 74 Q30 74 22 58Z" fill="#fff"/>
+   <path d="M24 44 Q34 6 70 14 Q86 18 84 34 L78 40Z" fill="#e2342b"/><circle cx="84" cy="34" r="7" fill="#fff"/>
+   <rect x="20" y="38" width="60" height="12" rx="6" fill="#fff"/>
+   ${_E(56,10)}${_C(64,17)}<circle cx="50" cy="64" r="5" fill="#f59a8a"/>
+   <path d="M36 72 Q44 66 50 71 Q56 66 64 72 Q56 78 50 74 Q44 78 36 72Z" fill="#fff" stroke="#e8e8e8"/>`),
+ nissemor: _svg(`<circle cx="50" cy="40" r="11" fill="#e9e9ef"/><circle cx="50" cy="58" r="25" fill="#ffd8b5"/>
+   <path d="M25 52 Q28 30 50 30 Q72 30 75 52 Q64 40 50 40 Q36 40 25 52Z" fill="#e9e9ef"/>
+   <circle cx="39" cy="57" r="8" fill="none" stroke="#7b4a2a" stroke-width="2.5"/><circle cx="61" cy="57" r="8" fill="none" stroke="#7b4a2a" stroke-width="2.5"/><line x1="47" y1="57" x2="53" y2="57" stroke="#7b4a2a" stroke-width="2.5"/>
+   ${_E(57,11,3.6)}${_C(68,19)}${_M(70,8,7)}
+   <path d="M30 86 Q50 74 70 86 L72 100 L28 100Z" fill="#e2342b"/><rect x="44" y="80" width="12" height="20" fill="#fff"/>`),
+ snomann: _svg(`<circle cx="50" cy="62" r="27" fill="#ffffff"/>
+   <rect x="31" y="22" width="38" height="8" rx="3" fill="#222"/><rect x="37" y="4" width="26" height="22" rx="3" fill="#222"/><rect x="37" y="18" width="26" height="5" fill="#d33"/>
+   ${_E(55,10,4.5)}<path d="M50 62 L72 66 L50 68Z" fill="#ff8c1a"/>
+   <g fill="#333"><circle cx="38" cy="75" r="2.2"/><circle cx="44" cy="79" r="2.2"/><circle cx="50" cy="80" r="2.2"/><circle cx="56" cy="79" r="2.2"/><circle cx="62" cy="75" r="2.2"/></g>
+   <path d="M26 86 Q50 96 74 86 L74 94 Q50 104 26 94Z" fill="#2e86de"/>`),
+ rein: _svg(`<path d="M30 30 L22 10 M26 20 L14 16 M24 14 L28 6 M70 30 L78 10 M74 20 L86 16 M76 14 L72 6" stroke="#7a4b23" stroke-width="5" stroke-linecap="round"/>
+   <ellipse cx="26" cy="40" rx="10" ry="6" fill="#a8693a" transform="rotate(-25 26 40)"/><ellipse cx="74" cy="40" rx="10" ry="6" fill="#a8693a" transform="rotate(25 74 40)"/>
+   <ellipse cx="50" cy="58" rx="24" ry="27" fill="#b8763f"/><ellipse cx="50" cy="74" rx="15" ry="12" fill="#e9c39b"/>
+   ${_E(52,10,4.8)}<ellipse cx="50" cy="69" rx="6" ry="4.5" fill="#3a2414"/>${_M(77,6,5)}`),
+ pepperkake: _svg(`<circle cx="50" cy="38" r="22" fill="#c47a3a"/><rect x="26" y="52" width="48" height="44" rx="20" fill="#c47a3a"/>
+   <circle cx="16" cy="64" r="10" fill="#c47a3a"/><circle cx="84" cy="64" r="10" fill="#c47a3a"/>
+   <path d="M32 30 Q50 22 68 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="3 4"/>
+   ${_E(38,8,4)}${_M(46,7,6)}
+   <circle cx="50" cy="64" r="3.5" fill="#e74c3c"/><circle cx="50" cy="76" r="3.5" fill="#27ae60"/><circle cx="50" cy="88" r="3.5" fill="#3498db"/>
+   <path d="M12 60 l8 8 M80 60 l8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`),
+ pingvin: _svg(`<ellipse cx="50" cy="62" rx="30" ry="34" fill="#22313f"/><ellipse cx="50" cy="66" rx="19" ry="25" fill="#fff"/>
+   <path d="M26 34 Q40 4 72 12 L78 30 Q50 22 26 34Z" fill="#27ae60"/><circle cx="76" cy="10" r="6" fill="#fff"/><rect x="24" y="28" width="54" height="9" rx="4.5" fill="#fff"/>
+   ${_E(50,9,4.5)}<path d="M43 58 L57 58 L50 66Z" fill="#ffa31a"/>${_C(60,16)}`),
+ isbjorn: _svg(`<circle cx="27" cy="30" r="10" fill="#f4f6f8"/><circle cx="73" cy="30" r="10" fill="#f4f6f8"/><circle cx="27" cy="30" r="5" fill="#d9dee4"/><circle cx="73" cy="30" r="5" fill="#d9dee4"/>
+   <circle cx="50" cy="54" r="28" fill="#f4f6f8"/><ellipse cx="50" cy="64" rx="13" ry="10" fill="#e3e8ee"/>
+   ${_E(50,11,4.5)}<ellipse cx="50" cy="60" rx="5.5" ry="4" fill="#222"/>${_M(67,5,5)}
+   <path d="M20 84 Q50 72 80 84 L80 94 Q50 82 20 94Z" fill="#c0392b"/><rect x="62" y="84" width="9" height="16" rx="3" fill="#c0392b"/>`),
+ alv: _svg(`<path d="M20 52 L6 40 L24 60Z M80 52 L94 40 L76 60Z" fill="#ffd8b5"/>
+   <circle cx="50" cy="58" r="25" fill="#ffd8b5"/>
+   <path d="M24 48 Q30 8 78 4 Q66 16 72 30 L76 48Z" fill="#1e9e57"/><circle cx="80" cy="4" r="6" fill="#f1c40f"/>
+   <path d="M22 44 L78 44 L76 52 L24 52Z" fill="#e74c3c"/>
+   <path d="M32 50 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5" stroke="#f1c40f" stroke-width="2" fill="none"/>
+   ${_E(60,10,4.2)}${_C(68,17)}${_M(71,9,9)}<circle cx="38" cy="73" r="1.2" fill="#c98"/><circle cx="62" cy="73" r="1.2" fill="#c98"/>`),
+ tre: _svg(`<path d="M50 6 L80 44 L66 44 L88 74 L12 74 L34 44 L20 44Z" fill="#1f9d55"/><rect x="42" y="74" width="16" height="16" fill="#8b5a2b"/>
+   <path d="M50 2 l3 7 7 .5 -5.5 4.5 2 7 -6.5 -4 -6.5 4 2 -7 -5.5 -4.5 7 -.5Z" fill="#f9d423"/>
+   ${_E(46,9,4)}${_M(56,7,7)}${_C(52,16)}
+   <circle cx="28" cy="68" r="4" fill="#e74c3c"/><circle cx="70" cy="66" r="4" fill="#3498db"/><circle cx="62" cy="34" r="3.5" fill="#f1c40f"/><circle cx="36" cy="38" r="3.5" fill="#e67e22"/>`),
+ gris: _svg(`<path d="M24 28 L30 46 L40 34Z M76 28 L70 46 L60 34Z" fill="#f59fb4"/>
+   <circle cx="50" cy="56" r="28" fill="#f9b6c6"/><ellipse cx="50" cy="64" rx="13" ry="9" fill="#f28aa4"/>
+   <ellipse cx="45" cy="64" rx="2.6" ry="3.4" fill="#a8425d"/><ellipse cx="55" cy="64" rx="2.6" ry="3.4" fill="#a8425d"/>
+   ${_E(48,12,4.5)}${_M(76,6,4)}
+   <path d="M30 84 Q38 78 50 82 Q62 78 70 84" stroke="#2e86de" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+ ugle: _svg(`<path d="M24 30 L32 44 L20 46Z M76 30 L68 44 L80 46Z" fill="#e8e6df"/>
+   <ellipse cx="50" cy="60" rx="30" ry="32" fill="#f4f2ec"/>
+   <g fill="#9a9a9a"><circle cx="38" cy="80" r="2"/><circle cx="50" cy="84" r="2"/><circle cx="62" cy="80" r="2"/><circle cx="44" cy="74" r="2"/><circle cx="56" cy="74" r="2"/></g>
+   <circle cx="38" cy="52" r="11" fill="#fff"/><circle cx="62" cy="52" r="11" fill="#fff"/>
+   <circle cx="38" cy="52" r="7" fill="#f5b700"/><circle cx="62" cy="52" r="7" fill="#f5b700"/><circle cx="38" cy="52" r="4" fill="#1d1d1f"/><circle cx="62" cy="52" r="4" fill="#1d1d1f"/>
+   <circle cx="36.5" cy="50.5" r="1.4" fill="#fff"/><circle cx="60.5" cy="50.5" r="1.4" fill="#fff"/><path d="M46 60 L54 60 L50 68Z" fill="#555"/>`),
+ gave: _svg(`<rect x="18" y="38" width="64" height="54" rx="8" fill="#9b59b6"/><rect x="14" y="30" width="72" height="16" rx="6" fill="#8e44ad"/>
+   <rect x="44" y="30" width="12" height="62" fill="#f1c40f"/>
+   <path d="M50 30 Q34 10 28 22 Q26 30 50 30 Q74 30 72 22 Q66 10 50 30Z" fill="#f1c40f"/>
+   ${_E(62,15,5)}${_C(72,24,'#ff9ecf')}${_M(74,8,8)}`),
+};
 const CHARS = [
-  {e:'🐻‍❄️',n:'Isbjørnen',c:'#5dade2'},{e:'🐧',n:'Pingvinen',c:'#34495e'},{e:'🦊',n:'Rødreven',c:'#e67e22'},
-  {e:'🐷',n:'Marsipangrisen',c:'#f1948a'},{e:'🦉',n:'Snøugla',c:'#7d6608'},{e:'🎄',n:'Juletreet',c:'#1e8449'},
-  {e:'⭐',n:'Julestjerna',c:'#b7950b'},{e:'🎁',n:'Gavepakken',c:'#8e44ad'},{e:'🧸',n:'Julebamsen',c:'#a04000'},
-  {e:'🧑‍🎄',n:'Julegjesten',c:'#c0392b'},{e:'🐿️',n:'Ekornet',c:'#6e2c00'},{e:'🦭',n:'Selungen',c:'#5d6d7e'}];
+  {a:'nisse',n:'Nissen',c:'#c0392b'},{a:'nissemor',n:'Nissemor',c:'#16a085'},{a:'snomann',n:'Snømannen',c:'#2c3e75'},
+  {a:'rein',n:'Reinsdyret',c:'#27ae60'},{a:'pepperkake',n:'Pepperkakemannen',c:'#7d3c98'},{a:'pingvin',n:'Pingvinen',c:'#3fa7d6'},
+  {a:'isbjorn',n:'Isbjørnen',c:'#1abc9c'},{a:'alv',n:'Alven',c:'#d35400'},{a:'tre',n:'Juletreet',c:'#b03a2e'},
+  {a:'gris',n:'Marsipangrisen',c:'#2e86c1'},{a:'ugle',n:'Snøugla',c:'#6c3483'},{a:'gave',n:'Gavepakken',c:'#e67e22'}];
+
 const TEST = new URLSearchParams(location.search).has('test');
 const ICE = {iceServers:[
   {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
@@ -152,58 +299,59 @@ const ICE = {iceServers:[
   {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
 
 /* ====================== SPILLDATA (ikke kikk, Erik!) ====================== */
-const TL_ANCHOR = {t:'En avis viser dronning Victoria og prins Albert rundt juletreet – og trenden sprer seg', y:1848};
+const TL_ANCHOR = {t:'Frans av Assisi lager den første kjente julekrybbe-framstillingen', y:1223};
 const TL_EVENTS = [
-  {t:'Frelsesarmeen setter ut sin første julegryte (i San Francisco)', y:1891},
-  {t:'Filmen «It\'s a Wonderful Life» har premiere', y:1946},
-  {t:'Brenda Lee spiller inn «Rockin\' Around the Christmas Tree»', y:1958},
-  {t:'Paul McCartney slipper «Wonderful Christmastime»', y:1979},
-  {t:'Chris Rea slipper «Driving Home for Christmas»', y:1986},
-  {t:'«Muppets juleeventyr» har premiere', y:1992},
-  {t:'Filmen «Elf» har premiere', y:2003},
-  {t:'Coldplay slipper «Christmas Lights»', y:2010},
+  {t:'Julekaka stollen nevnes for første gang i Dresden', y:1474},
+  {t:'Händels «Messias» har urpremiere i Dublin', y:1742},
+  {t:'Den første trykte adventskalenderen kommer i salg i Tyskland', y:1908},
+  {t:'King\'s College i Cambridge holder sin første «Nine Lessons and Carols»', y:1918},
+  {t:'Dronning Elizabeth holder sin første juletale på TV', y:1957},
+  {t:'John Lennon og Yoko Ono slipper «Happy Xmas (War Is Over)»', y:1971},
+  {t:'Slade slipper «Merry Xmas Everybody»', y:1973},
+  {t:'Den animerte filmen «Snømannen» vises første gang', y:1982},
+  {t:'Band Aid slipper «Do They Know It\'s Christmas?»', y:1984},
 ];
 const TL_ROUNDS = 6;
 const GAMES = [
   {id:'timeline', title:'Juletidslinjen', icon:'📜', time:30,
-   rules:'«Rett skal være rett»-style – fjerde utgave! Mye musikk og film denne gangen. Plasser hendelsen riktig på tidslinja. Riktig gir 100 poeng.'},
+   rules:'«Rett skal være rett»-style – nå med tidsbonus! Riktig plassering gir 100 poeng, pluss opptil 50 bonuspoeng jo raskere du er. Hendelser fra 1200-tallet til i dag!'},
   {id:'quiz', title:'Julequiz', icon:'❓', time:20,
    rules:'Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
    items:[
-    {q:'Hva kalles den svenske julebuffeten?', a:['Smörgåsbord','Julbord','Fika','Kräftskiva'], c:1},
-    {q:'Hva får tradisjonelt den som finner mandelen i riskremen?', a:['En marsipangris','En sjokoladenisse','Et pengestykke','Fri for oppvasken'], c:0},
-    {q:'I hvilket land er det tradisjon å gi hverandre bøker på julaften og lese hele kvelden?', a:['Finland','Danmark','Island','Irland'], c:2},
-    {q:'Hvilken fisk står på julebordet i Polen og Tsjekkia – og bor gjerne i badekaret noen dager først?', a:['Torsk','Karpe','Laks','Sild'], c:1},
-    {q:'Hva feiret man trolig opprinnelig med den norrøne julefeiringen?', a:['Høsten','Vintersolverv / midtvinter','Nyttår','Vårjevndøgn'], c:1},
+    {q:'Hvilket land har den vedkubbe-formede julekaka «Bûche de Noël»?', a:['Belgia','Frankrike','Sveits','Canada'], c:1},
+    {q:'Hva kalles det store spanske julelotteriet?', a:['El Gordo','La Grande','El Toro','La Suerte'], c:0},
+    {q:'I hvilket land feirer man «Las Posadas» i ni dager før jul?', a:['Spania','Portugal','Mexico','Argentina'], c:2},
+    {q:'Hvor gammel er Kevin i den første «Alene hjemme»-filmen?', a:['6 år','8 år','10 år','12 år'], c:1},
+    {q:'Hvilken norsk by bygger hvert år en enorm pepperkakeby?', a:['Trondheim','Stavanger','Tromsø','Bergen'], c:3},
    ]},
   {id:'tf', title:'Sant eller usant?', icon:'🤥', time:15,
    rules:'Juleskrøner eller fakta? Riktig gir 100 poeng, pluss opptil 50 for å være rask.',
    items:[
-    {q:'«Stille natt» ble første gang framført akkompagnert av gitar, ikke orgel.', c:0},
-    {q:'Puritanerne forbød julefeiring i England på 1600-tallet.', c:0},
-    {q:'Bærene på misteltein er giftige.', c:0},
-    {q:'Juletreet i Rockefeller Center blir kastet etter jul.', c:1},
-    {q:'Rudolf var med blant reinsdyrene i det klassiske nissediktet fra 1823.', c:1},
-    {q:'Det finnes flere tamrein enn mennesker i Finnmark.', c:0},
+    {q:'Verdens første julekort skapte debatt fordi det viste et barn som drakk vin.', c:0},
+    {q:'«Xmas» er en moderne forkortelse som reklamebransjen fant på.', c:1},
+    {q:'Julenissen ble tegnet i rød drakt for første gang i en Coca-Cola-reklame.', c:1},
+    {q:'Juletreet på Trafalgar Square pyntes i norsk stil, med loddrette lysrekker.', c:0},
+    {q:'Kongen av Norge holder en juletale på TV hver julaften.', c:1},
+    {q:'I Caracas i Venezuela er det tradisjon å gå på rulleskøyter til julemesse.', c:0},
    ]},
   {id:'emoji', title:'Emoji-julefilm', icon:'🎬', time:20,
-   rules:'Den er tilbake! Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
+   rules:'Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
    items:[
-    {q:'🐾💦🌙🍗👹🎄', a:['Critters','Ghostbusters','Gremlins','Beetlejuice'], c:2},
-    {q:'🧔⬇️🏠🧥➡️🎅', a:['Fred Claus','The Santa Clause','Arthur Christmas','Bad Santa'], c:1},
-    {q:'🏠💡💡💡⚡🐿️🎄', a:['National Lampoon\'s Christmas Vacation','Home Alone','Jingle All the Way','Elf'], c:0},
-    {q:'👬🎅🙄🏭🎁', a:['Step Brothers','Arthur Christmas','Fred Claus','The Holiday'], c:2},
-    {q:'🔵👹⛰️🎄📺🇳🇴', a:['Jul i Skomakergata','Jul på Månetoppen','Snøfall','Jul i Blåfjell'], c:3},
-    {q:'👹🐐⛓️🎄😱🏠', a:['Krampus','The Grinch','Gremlins','Black Christmas'], c:0},
+    {q:'🎅👦🛷🎁❗🌍', a:['The Santa Clause','Arthur Christmas','Polarekspressen','Elf'], c:1},
+    {q:'📮🥶🏝️🪵🧸🎅', a:['Klaus','Frost','Snømannen','Grinchen'], c:0},
+    {q:'👼🔔🌉😢➡️😊', a:['Love Actually','The Holiday','It\'s a Wonderful Life','Et juleeventyr'], c:2},
+    {q:'🎅⚖️👨‍⚖️🏬🗽', a:['Elf','Miracle on 34th Street','Bad Santa','Jingle All the Way'], c:1},
+    {q:'💔🫀🧝‍♀️🇬🇧❄️', a:['The Holiday','Love Actually','Last Christmas','Bridget Jones'], c:2},
+    {q:'👸⭐🌲🦊🤴❄️', a:['Tre nøtter til Askepott','Reisen til Julestjernen','Snødronningen','Frost'], c:1},
    ]},
   {id:'who', title:'Hvem av oss?', icon:'🗳️', time:20,
    rules:'Ingen fasit – gutta bestemmer! Stem på den som passer best. Stemmer du som flertallet, får du 100 poeng.',
    items:[
-    {q:'Hvem har den styggeste julegenseren?'},
-    {q:'Hvem er mest sannsynlig til å glemme en julegave?'},
-    {q:'Hvem synger høyest på julebordet?'},
-    {q:'Hvem ville vunnet en pepperkakehus-konkurranse?'},
-    {q:'Hvem ville gitt den mest gjennomtenkte julegaven?'},
+    {q:'Hvem har mest sannsynlig allerede kjøpt alle julegavene?'},
+    {q:'Hvem bruker lengst tid på å pakke inn en gave?'},
+    {q:'Hvem ville vært den mest overbevisende nissen?'},
+    {q:'Hvem sover lengst på første juledag?'},
+    {q:'Hvem forsyner seg flest ganger på julebordet?'},
    ]},
 ];
 const RANKPTS = [100,60,30,15,10];
@@ -217,7 +365,7 @@ const fmt = n => Number(n).toLocaleString('nb-NO');
 const TF = ['Sant','Usant'];
 function itemOf(st,g,q){const G=GAMES[g]; if(G.id==='timeline') return TL_EVENTS[st.tlOrder[q]]; const it=G.items[q]; return G.id==='tf' ? Object.assign({a:TF}, it) : it;}
 function countOf(st,g){const G=GAMES[g]; return G.id==='timeline' ? st.tlOrder.length : G.items.length}
-function avatar(name,cls=''){const c=S&&S.avatars?CHARS[S.avatars[name]]:null; const d=(PLAYERS.indexOf(name)*0.37).toFixed(2); return `<span class="av ${cls}" style="animation-delay:-${d}s;${c?'background-color:'+c.c:''}" title="${c?esc(c.n):''}">${c?c.e:'❔'}</span>`}
+function avatar(name,cls=''){const c=S&&S.avatars?CHARS[S.avatars[name]]:null; const d=(PLAYERS.indexOf(name)*0.37).toFixed(2); return `<span class="av ${cls}" style="animation-delay:-${d}s;${c?'background-color:'+c.c:''}" title="${c?esc(c.n):''}">${c?ART[c.a]:'<span class="qm">?</span>'}</span>`}
 
 /* ====================== TILSTAND ====================== */
 let me = store.getItem('rsvr-me');
@@ -303,7 +451,7 @@ const connName = {}, lastSeen = {};
 function newState(){
   const av = shuffle(CHARS.map((_,i)=>i)); const avatars = {};
   PLAYERS.forEach((p,i) => avatars[p] = av[i]);
-  return {v:5, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
+  return {v:6, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
     tlOrder: shuffle(TL_EVENTS.map((_,i)=>i)).slice(0,TL_ROUNDS), placed:[TL_ANCHOR],
     answers:{}, results:null, deadline:0, qStart:0, podium:0, lastPlaced:null};
 }
@@ -317,7 +465,7 @@ function hostDropConn(cid){ delete connName[cid]; delete lastSeen[cid]; if(isHos
 function stateMsg(){ return {t:'state', s:S, online:onlineNames(), rem: S.phase==='question' ? S.deadline-Date.now() : 0}; }
 function broadcastState(){ if(net) net.broadcast(stateMsg()); }
 function changed(){
-  try{ store.setItem('rsvr-host-v5', JSON.stringify(S)); }catch(e){}
+  try{ store.setItem('rsvr-host-v6', JSON.stringify(S)); }catch(e){}
   broadcastState(); online = onlineNames();
   if(S.phase==='question') localDeadline = S.deadline;
   render();
@@ -351,7 +499,7 @@ function reveal(){
   clearTimeout(revealTimer);
   const G = GAMES[S.g], it = itemOf(S,S.g,S.q), res = {};
   if(G.id==='timeline'){
-    for(const n of S.joined){ const a=S.answers[n]; const ok = !!a && slotOk(S.placed, a.v, it.y); res[n]={v:a?a.v:null, ok, pts: ok?100:0}; }
+    for(const n of S.joined){ const a=S.answers[n]; const ok = !!a && slotOk(S.placed, a.v, it.y); res[n]={v:a?a.v:null, ok, pts: ok ? 100+Math.round(50*Math.max(0,1-a.ms/(G.time*1000))) : 0}; }
     S.placed = S.placed.concat([it]).sort((a,b)=>a.y-b.y); S.lastPlaced = it.t;
   } else if(G.id==='closest'){
     const arr = S.joined.filter(n=>S.answers[n]).map(n=>({n, d:Math.abs(S.answers[n].v-it.ans)})).sort((a,b)=>a.d-b.d);
@@ -399,8 +547,8 @@ function hostTick(){
 function becomeHost(){
   if(net && net.destroy) net.destroy();
   isHost = true;
-  try{ S = JSON.parse(store.getItem('rsvr-host-v5')); }catch(e){ S = null; }
-  if(!S || S.v!==5) S = newState();
+  try{ S = JSON.parse(store.getItem('rsvr-host-v6')); }catch(e){ S = null; }
+  if(!S || S.v!==6) S = newState();
   addJoined(ADMIN);
   connStatus = 'starting';
   net = startHostNet(hostOnMsg, () => { connStatus='ok'; render(); broadcastState(); }, k => { connStatus=k; render(); });
@@ -504,14 +652,14 @@ function pickHTML(){
 }
 function lobbyHTML(){
   const c = CHARS[S.avatars[me]];
-  return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hei ${esc(me)}! I kveld er du <b>${c.e} ${esc(c.n)}</b>.</p>
+  return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hei ${esc(me)}! I kveld er du <b>${esc(c.n)}</b>!</p><div style="margin:6px 0 4px">${avatar(me,'xl')}</div>
    <div class="grid5">${PLAYERS.map((p,i) => `<div class="pcard in d${i+1}" style="cursor:default">${avatar(p, online.includes(p)?'':'off')}<span>${esc(p)}</span><small>${online.includes(p)?'er her ✔':'ikke her'}</small></div>`).join('')}</div>
    <p class="sub">${GAMES.length} minispill: ${GAMES.map(g=>g.icon+' '+esc(g.title)).join(' · ')}</p>
    <p class="sub">${me===ADMIN ? 'Del lenken med gutta. Når alle er inne, trykk «Start» nede til høyre.' : 'Venter på at Erik starter…'}</p>`;
 }
 function questionHTML(){
   const G = GAMES[S.g], it = itemOf(S,S.g,S.q), mine = myAnswer(), locked = mine!==null;
-  const head = `<div class="qhead"><span>${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</span><span id="timer"></span></div>`;
+  const head = `<div class="qhead"><span>${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</span><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="track"/><circle cx="22" cy="22" r="19" id="ringfg"/></svg><span id="timer"></span></div></div>`;
   if(!S.joined.includes(me)) return head+`<p class="sub">Du blir med fra neste runde.</p><div id="answered"></div>`;
   let body = '';
   if(G.id==='timeline'){
@@ -532,7 +680,7 @@ function questionHTML(){
       return `<button class="pcard in d${i+1} ${mine===v?'chosen':''}" style="${locked&&mine!==v?'opacity:.4;cursor:default':''}${mine===v?';border-color:var(--gold);outline:4px solid var(--gold)':''}" data-act="ans" data-v="${v}" ${locked?'disabled':''}>${avatar(n)}<span>${esc(n)}</span></button>`; }).join('')}</div>`;
   } else {
     body = (G.id==='emoji' ? `<p class="sub">Hvilken julefilm er dette?</p><div class="emoji">${[...new Intl.Segmenter().segment(it.q)].map((x,i)=>`<span style="animation-delay:-${i*0.3}s">${x.segment}</span>`).join('')}</div>` : `<div class="qtext in">${esc(it.q)}</div>`)
-      + `<div class="opts">${it.a.map((a,i)=>`<button class="opt in d${i+1} o${G.id==='tf'?(i?0:3):i} ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}>${esc(a)}</button>`).join('')}</div>`;
+      + `<div class="opts">${it.a.map((a,i)=>`<button class="opt in d${i+1} o${G.id==='tf'?(i?0:3):i} ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}><span class="shape">${G.id==='tf'?(i?'✖':'✔'):['▲','◆','●','■'][i]}</span><span>${esc(a)}</span></button>`).join('')}</div>`;
   }
   return head + body + (locked?'<div class="done">✔ Svar registrert – venter på de andre…</div>':'') + '<div id="answered"></div>';
 }
@@ -593,7 +741,7 @@ function podiumHTML(){
 }
 function renderStatus(){
   const t = $('#timer');
-  if(t && S && S.phase==='question'){ const r = Math.max(0, Math.ceil((localDeadline-Date.now())/1000)); t.textContent = r+'s'; t.classList.toggle('urgent', r<=5); document.body.classList.toggle('urgentbg', r<=5 && r>0 && myAnswer()===null); } else document.body.classList.remove('urgentbg');
+  if(t && S && S.phase==='question'){ const r = Math.max(0, Math.ceil((localDeadline-Date.now())/1000)); t.textContent = r; const fg=$('#ringfg'); if(fg){ const tot=GAMES[S.g].time*1000, f=Math.max(0,Math.min(1,(localDeadline-Date.now())/tot)); fg.style.strokeDashoffset = (119.4*(1-f)).toFixed(1); fg.style.stroke = f>.5?'#5fd38a':f>.2?'#f6c453':'#ff5e57'; } t.classList.toggle('urgent', r<=5); document.body.classList.toggle('urgentbg', r<=5 && r>0 && myAnswer()===null); } else document.body.classList.remove('urgentbg');
   const a = $('#answered');
   if(a && S && S.phase==='question'){
     const html = S.joined.map(n => `<div class="who ${S.answers[n]?'yes':''}">${avatar(n,'sm'+(online.includes(n)?'':' off'))}<span>${esc(n)}</span></div>`).join('');
@@ -643,6 +791,8 @@ function submitNum(){
   answer(v);
 }
 setInterval(renderStatus, 250);
+(function(){ const st=$('#stars'); for(let i=0;i<70;i++){ const d=document.createElement('i'); d.style.left=Math.random()*100+'%'; d.style.top=Math.random()*60+'%'; d.style.animationDelay=(-Math.random()*4)+'s'; d.style.transform='scale('+(0.5+Math.random())+')'; st.appendChild(d);} 
+  const L=$('#lights'), cols=['#ff4d4d','#ffd23f','#3ddc84','#4dabff','#ff7ad9']; const n=Math.ceil(window.innerWidth/46); for(let i=0;i<n;i++){ const b=document.createElement('b'); b.style.setProperty('--c',cols[i%cols.length]); b.style.animationDelay=(i%2?.6:0)+'s'; L.appendChild(b);} })();
 function sleigh(){ const d=document.createElement('div'); d.className='sleigh'; d.textContent='🦌🦌🦌🛷🎅✨'; document.body.appendChild(d); setTimeout(()=>d.remove(), 14000); }
 setTimeout(sleigh, 4000); setInterval(sleigh, 45000);
 
