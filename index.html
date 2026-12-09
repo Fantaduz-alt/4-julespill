@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julekvelden 2026 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--bg1:#0b2b1f;--bg2:#14432f;--card:#1b5139;--card2:#236645;--gold:#f6c453;--red:#d6453d;--txt:#fdf8ee;--mut:#b9cdbf;--ok:#5fd38a;--bad:#ff7a6e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:radial-gradient(ellipse at top,var(--bg2),var(--bg1) 70%) fixed;min-height:100vh;padding-bottom:90px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow span{position:absolute;top:-20px;color:#fff;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;font-size:14px;color:var(--mut)}
+header .me{display:flex;gap:10px;align-items:center}
+header a{color:var(--mut);cursor:pointer;text-decoration:underline}
+#main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+h1{font-size:44px;margin:10px 0 6px;color:var(--gold);text-shadow:0 3px 0 #0006}
+h2{font-size:30px;margin:8px 0 14px}
+.sub{color:var(--mut);font-size:18px;margin:0 0 22px}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,#0000),var(--red);border:3px solid var(--gold);width:64px;height:64px;font-size:38px;flex:none}
+.av.sm{width:38px;height:38px;font-size:22px;border-width:2px}
+.av.lg{width:110px;height:110px;font-size:68px;border-width:4px}
+.av.off{filter:grayscale(1);opacity:.35}
+.grid5{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:20px 0}
+.pcard{background:var(--card);border:2px solid #fff2;border-radius:18px;padding:18px 14px;width:150px;color:var(--txt);font-size:20px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .1s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--gold)}
+.pcard small{font-weight:400;color:var(--mut);font-size:13px}
+.pcard.taken{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;background:#0004;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.box{background:#0003;border:1px solid #fff2;border-radius:18px;padding:22px;margin:16px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:16px}
+#timer{font-size:34px;font-weight:800;color:var(--gold);min-width:70px;text-align:right}
+#timer.urgent{color:var(--bad);animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.qtext{font-size:28px;font-weight:700;margin:18px 0 22px;line-height:1.3}
+.emoji{font-size:64px;letter-spacing:6px;margin:10px 0 20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border:none;border-radius:14px;padding:22px 14px;font-size:22px;font-weight:700;color:#fff;cursor:pointer;transition:transform .1s,filter .1s}
+.opt:hover:not(:disabled){transform:scale(1.03)}
+.opt:disabled{cursor:default;filter:saturate(.3) brightness(.7)}
+.opt.chosen{filter:none;outline:4px solid var(--gold)}
+.o0{background:#c0392b}.o1{background:#2471a3}.o2{background:#b7950b}.o3{background:#1e8449}
+.tl{display:flex;flex-direction:column;align-items:stretch;max-width:620px;margin:0 auto;gap:4px}
+.ev{background:var(--card2);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;text-align:left;font-size:17px}
+.ev b{color:var(--gold);font-size:20px;min-width:56px}
+.ev.new{outline:3px solid var(--gold);animation:pop .5s}
+@keyframes pop{from{transform:scale(.8)}}
+.slot{border:2px dashed #fff5;background:transparent;color:var(--mut);border-radius:10px;padding:6px;font-size:15px;cursor:pointer}
+.slot:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:#f6c45311}
+.slot:disabled{cursor:default;opacity:.35}
+.slot.chosen{opacity:1;border-style:solid;border-color:var(--gold);color:var(--gold);background:#f6c45322}
+.evcard{display:inline-block;background:var(--red);border:3px solid var(--gold);border-radius:16px;padding:16px 24px;font-size:24px;font-weight:700;margin-bottom:18px;max-width:620px}
+.numrow{display:flex;gap:12px;justify-content:center;align-items:center}
+.numrow input{font-size:30px;padding:12px 16px;width:260px;border-radius:12px;border:2px solid var(--gold);background:#0005;color:#fff;text-align:center}
+.btn{background:var(--gold);color:#3a2600;border:none;border-radius:12px;padding:14px 24px;font-size:20px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--mut);border:1px solid #fff4;font-size:14px;padding:8px 12px;font-weight:600}
+.done{font-size:22px;color:var(--ok);margin-top:20px}
+#answered{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+#answered .who{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mut);gap:4px;position:relative}
+#answered .who.yes .av::after{content:"✔";position:absolute;right:-4px;top:-4px;background:var(--ok);color:#043;border-radius:50%;width:20px;height:20px;font-size:13px;display:flex;align-items:center;justify-content:center}
+#answered .who .av{position:relative}
+.res{display:flex;flex-direction:column;gap:8px;max-width:620px;margin:0 auto}
+.rrow{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:10px 16px;text-align:left;font-size:18px}
+.rrow .nm{font-weight:700;min-width:100px}
+.rrow .ans{flex:1;color:var(--mut)}
+.rrow .pts{font-weight:800;font-size:22px;color:var(--ok);min-width:70px;text-align:right}
+.rrow .pts.zero{color:var(--mut)}
+.answer{font-size:26px;font-weight:800;color:var(--gold);margin:6px 0 18px}
+.bar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .8s}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:30px 0 10px;min-height:360px}
+.pcol{display:flex;flex-direction:column;align-items:center;width:170px}
+.pcol .who{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;min-height:170px;justify-content:flex-end}
+.pcol .who .nm{font-size:22px;font-weight:800}
+.pcol .who .sc{color:var(--gold);font-weight:700}
+.pcol .who.hidden .q{font-size:60px;opacity:.5}
+.pblock{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:44px;font-weight:900;padding-top:10px;color:#3a2600}
+.p1{height:180px;background:linear-gradient(#ffe07a,#d4a017)}.p2{height:130px;background:linear-gradient(#eee,#a9a9a9)}.p3{height:95px;background:linear-gradient(#f0b27a,#b9770e)}
+.reveal{animation:pop .6s}
+.rest{display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.winner{font-size:36px;color:var(--gold);font-weight:900;margin-top:20px;animation:pop .6s}
+#adminbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#300d0bee;border-top:2px solid var(--gold);padding:12px 20px;display:none;align-items:center;gap:14px;justify-content:space-between}
+#adminbar .info{color:var(--mut);font-size:14px;text-align:left}
+#adminbar .right{display:flex;gap:10px;align-items:center}
+.conf{position:fixed;top:-40px;font-size:30px;z-index:9;pointer-events:none;animation:fall 3.5s linear forwards}
+.warn{color:var(--bad)}
+.rules{font-size:18px;color:var(--mut);max-width:620px;margin:0 auto;line-height:1.5}
+.bignum{font-size:90px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<header><div id="conn"></div><div class="me" id="mebox"></div></header>
+<div id="main"></div>
+<div id="adminbar"></div>
+<script>
+'use strict';
+/* ====================== KONFIG ====================== */
+const ROOM = 'julekveld-rsvr-k7q2m9xw-2026';          // PeerJS-ID for verten
+const PLAYERS = ['Erik','Tobias','Torjus','Thorbjørn','Henrik'];
+const ADMIN = 'Erik';
+const CHARS = [{e:'🎅',n:'Julenissen'},{e:'🤶',n:'Nissemor'},{e:'⛄',n:'Snømannen'},{e:'🦌',n:'Reinsdyret'},{e:'🧝',n:'Alven'}];
+const TEST = new URLSearchParams(location.search).has('test');
+const ICE = {iceServers:[
+  {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
+  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
+
+/* ====================== SPILLDATA (ikke kikk, Erik!) ====================== */
+const TL_ANCHOR = {t:'«Stille natt» framføres for første gang', y:1818};
+const TL_EVENTS = [
+  {t:'Verdens første julekort sendes i England', y:1843},
+  {t:'Sangen «Jingle Bells» blir utgitt', y:1857},
+  {t:'Det første juletreet med elektriske lys tennes', y:1882},
+  {t:'Julevåpenhvilen mellom soldatene under første verdenskrig', y:1914},
+  {t:'Coca-Colas rødkledde julenisse dukker opp i reklame', y:1931},
+  {t:'Oslo sender juletre til London for første gang', y:1947},
+  {t:'NORAD begynner å «spore» julenissen', y:1955},
+  {t:'«Grevinnen og hovmesteren» spilles inn', y:1963},
+  {t:'«Tre nøtter til Askepott» har premiere', y:1973},
+  {t:'«Jul i Skomakergata» vises for første gang på NRK', y:1979},
+  {t:'Wham! slipper «Last Christmas»', y:1984},
+  {t:'Mariah Carey slipper «All I Want for Christmas Is You»', y:1994},
+  {t:'«Jul i Blåfjell» går som NRK-julekalender', y:1999},
+];
+const TL_ROUNDS = 7;
+const GAMES = [
+  {id:'timeline', title:'Juletidslinjen', icon:'📜', time:30,
+   rules:'«Rett skal være rett»-style! Du får en julehendelse. Plasser den på riktig sted på tidslinja. Riktig plassering gir 100 poeng. Tidslinja vokser for hver runde – og blir vanskeligere!'},
+  {id:'quiz', title:'Julequiz', icon:'❓', time:20,
+   rules:'Fire svaralternativer. Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
+   items:[
+    {q:'Hvor i London står juletreet som Oslo sender hvert år?', a:['Piccadilly Circus','Trafalgar Square','Hyde Park','Covent Garden'], c:1},
+    {q:'Hvilken dato feires Luciadagen?', a:['1. desember','6. desember','13. desember','21. desember'], c:2},
+    {q:'Hvilket land har vi skikken med juletre i stua fra?', a:['England','Tyskland','Sverige','USA'], c:1},
+    {q:'Hvilken finsk by kaller seg julenissens offisielle hjemby?', a:['Helsingfors','Oulu','Tammerfors','Rovaniemi'], c:3},
+    {q:'Hvem komponerte «Nøtteknekkeren»?', a:['Tsjajkovskij','Mozart','Grieg','Bach'], c:0},
+    {q:'Hva heter hovmesteren i «Grevinnen og hovmesteren»?', a:['Charles','William','James','Henry'], c:2},
+   ]},
+  {id:'closest', title:'Nærmest vinner', icon:'🎯', time:30,
+   rules:'Gjett et tall! Nærmest får 100 poeng, nest nærmest 60, så 30 og 15. Treffer du blink får du 50 i bonus.',
+   items:[
+    {q:'Hvor mange gaver får man totalt i sangen «The Twelve Days of Christmas»?', ans:364, unit:'gaver'},
+    {q:'Hvor mange minutter er det fra lille julaften kl. 00:00 til julaften kl. 17:00?', ans:2460, unit:'minutter'},
+    {q:'Det første julekortet ble sendt i 1843. Hvor mange år er det siden i år (2026)?', ans:183, unit:'år'},
+    {q:'Omtrent hvor mange innbyggere har Rovaniemi, julenissens «hjemby»?', ans:65000, unit:'innbyggere'},
+    {q:'Hvor mange km er det i luftlinje fra Oslo til Rovaniemi?', ans:1044, unit:'km'},
+   ]},
+  {id:'emoji', title:'Emoji-julefilm', icon:'🎬', time:20,
+   rules:'Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
+   items:[
+    {q:'🏠👦🏼✈️👨‍👩‍👧‍👦😱', a:['Love Actually','Familien Griswolds julekaos','Alene hjemme','Jul i Blåfjell'], c:2},
+    {q:'🌰🌰🌰👸🐴❄️', a:['Snødronningen','Tre nøtter til Askepott','Frost','Reisen til Julestjernen'], c:1},
+    {q:'🧝‍♂️📏🗽🎅', a:['Polarekspressen','Grinchen','Arthur Christmas','Elf'], c:3},
+    {q:'💚😠🎄🏔️🐶', a:['Grinchen','Shrek','Krampus','Elf'], c:0},
+    {q:'🚂❄️🔔🎅🧒', a:['Harry Potter','Snowpiercer','Polarekspressen','Arthur Christmas'], c:2},
+    {q:'💥🏢🎄👮‍♂️🦶', a:['Speed','Die Hard','Lethal Weapon','Love Actually'], c:1},
+   ]},
+];
+const RANKPTS = [100,60,30,15,10];
+
+/* ====================== HJELPERE ====================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const store = TEST ? sessionStorage : localStorage;
+const fmt = n => Number(n).toLocaleString('nb-NO');
+function itemOf(st,g,q){const G=GAMES[g]; return G.id==='timeline' ? TL_EVENTS[st.tlOrder[q]] : G.items[q]}
+function countOf(st,g){const G=GAMES[g]; return G.id==='timeline' ? st.tlOrder.length : G.items.length}
+function avatar(name,cls=''){const c=S&&S.avatars?CHARS[S.avatars[name]]:null; return `<span class="av ${cls}" title="${c?esc(c.n):''}">${c?c.e:'❔'}</span>`}
+
+/* ====================== TILSTAND ====================== */
+let me = store.getItem('rsvr-me');
+if(me && !PLAYERS.includes(me)) me = null;
+let isHost = false, S = null, online = [], localDeadline = 0, connStatus = 'connecting', net = null;
+let lastKey = '', lastStateAt = 0, pending = null, confirmReset = false, revealTimer = null;
+
+/* ====================== NETTVERK ====================== */
+function startHostNet(onMsg, onReady, onErr){
+  if(TEST){
+    const bc = new BroadcastChannel('rsvr-test');
+    bc.onmessage = e => { const d=e.data; if(d.to==='host') onMsg(d.from, d.msg); };
+    setTimeout(onReady, 50);
+    return {broadcast:m=>bc.postMessage({to:'all',msg:m}), sendTo:(id,m)=>bc.postMessage({to:id,msg:m})};
+  }
+  const conns = {};
+  function make(){
+    const peer = new Peer(ROOM, {config:ICE, debug:1});
+    peer.on('open', () => onReady());
+    peer.on('connection', c => {
+      c.on('open', () => { conns[c.connectionId] = c; });
+      c.on('data', d => onMsg(c.connectionId, d));
+      c.on('close', () => { delete conns[c.connectionId]; hostDropConn(c.connectionId); });
+      c.on('error', () => {});
+    });
+    peer.on('disconnected', () => { if(!peer.destroyed) setTimeout(() => { try{peer.reconnect()}catch(e){} }, 1500); });
+    peer.on('error', e => {
+      console.warn('host peer error', e.type);
+      if(e.type==='unavailable-id'){ onErr('dup'); try{peer.destroy()}catch(_){} setTimeout(make, 5000); }
+      else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){ onErr('lost'); }
+    });
+  }
+  make();
+  return {
+    broadcast: m => { for(const k in conns){ try{ if(conns[k].open) conns[k].send(m) }catch(e){} } },
+    sendTo: (id,m) => { const c=conns[id]; if(c && c.open) try{c.send(m)}catch(e){} }
+  };
+}
+function startClientNet(onMsg, onStatus, onOpen){
+  if(TEST){
+    const id = 'c'+Math.random().toString(36).slice(2);
+    const bc = new BroadcastChannel('rsvr-test');
+    bc.onmessage = e => { const d=e.data; if(d.to==='all'||d.to===id) onMsg(d.msg); };
+    setTimeout(()=>{onStatus('ok'); onOpen()}, 50);
+    return {send:m=>bc.postMessage({to:'host',from:id,msg:m}), destroy(){bc.close()}, reconnect(){onOpen()}};
+  }
+  let peer=null, conn=null, destroyed=false, timer=null;
+  const retry = ms => { if(destroyed) return; clearTimeout(timer); timer = setTimeout(connect, ms); };
+  function connect(){
+    if(destroyed) return;
+    if(!peer || peer.destroyed){
+      peer = new Peer({config:ICE, debug:1});
+      peer.on('open', () => connect());
+      peer.on('disconnected', () => { if(!peer.destroyed) try{peer.reconnect()}catch(e){} });
+      peer.on('error', e => {
+        console.warn('client peer error', e.type);
+        if(e.type==='peer-unavailable'){ onStatus('waiting'); retry(3000); }
+        else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){ onStatus('lost'); try{peer.destroy()}catch(_){} peer=null; retry(3000); }
+      });
+      return;
+    }
+    if(peer.disconnected){ try{peer.reconnect()}catch(e){} retry(2000); return; }
+    if(!peer.open){ retry(1000); return; }
+    const old = conn; conn = null; if(old) try{old.close()}catch(e){}
+    const c = peer.connect(ROOM, {reliable:true, serialization:'json'});
+    conn = c;
+    const to = setTimeout(() => { if(conn===c && !c.open){ conn=null; try{c.close()}catch(e){} retry(500); } }, 9000);
+    c.on('open', () => { clearTimeout(to); onStatus('ok'); onOpen(); });
+    c.on('data', d => onMsg(d));
+    c.on('close', () => { if(conn===c){ conn=null; onStatus('lost'); retry(1500); } });
+    c.on('error', () => { if(conn===c){ conn=null; try{c.close()}catch(e){} retry(2000); } });
+  }
+  connect();
+  return {
+    send: m => { if(conn && conn.open) try{conn.send(m)}catch(e){} },
+    destroy(){ destroyed=true; clearTimeout(timer); try{peer && peer.destroy()}catch(e){} },
+    reconnect(){ const old=conn; conn=null; if(old) try{old.close()}catch(e){} retry(100); }
+  };
+}
+
+/* ====================== VERT (Eriks nettleser) ====================== */
+const connName = {}, lastSeen = {};
+function newState(){
+  const av = shuffle([0,1,2,3,4]); const avatars = {};
+  PLAYERS.forEach((p,i) => avatars[p] = av[i]);
+  return {v:1, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
+    tlOrder: shuffle(TL_EVENTS.map((_,i)=>i)).slice(0,TL_ROUNDS), placed:[TL_ANCHOR],
+    answers:{}, results:null, deadline:0, qStart:0, podium:0, lastPlaced:null};
+}
+function onlineNames(){
+  const now = Date.now(), set = new Set([ADMIN]);
+  for(const k in connName) if(now - (lastSeen[k]||0) < 12000) set.add(connName[k]);
+  return PLAYERS.filter(p => set.has(p));
+}
+function addJoined(n){ if(!S.joined.includes(n)){ S.joined.push(n); if(!(n in S.scores)) S.scores[n]=0; } }
+function hostDropConn(cid){ delete connName[cid]; delete lastSeen[cid]; if(isHost) broadcastState(); }
+function stateMsg(){ return {t:'state', s:S, online:onlineNames(), rem: S.phase==='question' ? S.deadline-Date.now() : 0}; }
+function broadcastState(){ if(net) net.broadcast(stateMsg()); }
+function changed(){
+  try{ store.setItem('rsvr-host', JSON.stringify(S)); }catch(e){}
+  broadcastState(); online = onlineNames();
+  if(S.phase==='question') localDeadline = S.deadline;
+  render();
+}
+function hostOnMsg(cid, m){
+  if(!m || typeof m!=='object') return;
+  lastSeen[cid] = Date.now();
+  const claim = (m.t==='join' || m.t==='ping') ? m.name : null;
+  if(claim && PLAYERS.includes(claim) && claim!==ADMIN && connName[cid]!==claim){
+    for(const k in connName) if(connName[k]===claim) delete connName[k];
+    connName[cid] = claim; addJoined(claim); changed();
+  }
+  if(m.t==='hello' || m.t==='join') net.sendTo(cid, stateMsg());
+  if(m.t==='answer' && connName[cid]) submit(connName[cid], m.v);
+}
+function submit(name, v){
+  if(S.phase!=='question' || S.answers[name] || !S.joined.includes(name)) return;
+  const G = GAMES[S.g];
+  if(G.id==='timeline'){ if(!Number.isInteger(v) || v<0 || v>S.placed.length) return; }
+  else if(G.id==='closest'){ v = Number(v); if(!Number.isFinite(v)) return; }
+  else { if(!Number.isInteger(v) || v<0 || v>3) return; }
+  S.answers[name] = {v, ms: Date.now()-S.qStart};
+  changed();
+  const on = onlineNames().filter(n => S.joined.includes(n));
+  if(on.every(n => S.answers[n])){ clearTimeout(revealTimer); revealTimer = setTimeout(reveal, 900); }
+}
+function slotOk(P, i, y){ return (i===0 || P[i-1].y<=y) && (i===P.length || y<=P[i].y); }
+function reveal(){
+  if(S.phase!=='question') return;
+  clearTimeout(revealTimer);
+  const G = GAMES[S.g], it = itemOf(S,S.g,S.q), res = {};
+  if(G.id==='timeline'){
+    for(const n of S.joined){ const a=S.answers[n]; const ok = !!a && slotOk(S.placed, a.v, it.y); res[n]={v:a?a.v:null, ok, pts: ok?100:0}; }
+    S.placed = S.placed.concat([it]).sort((a,b)=>a.y-b.y); S.lastPlaced = it.t;
+  } else if(G.id==='closest'){
+    const arr = S.joined.filter(n=>S.answers[n]).map(n=>({n, d:Math.abs(S.answers[n].v-it.ans)})).sort((a,b)=>a.d-b.d);
+    for(const n of S.joined) res[n] = {v:null, pts:0, ok:false};
+    arr.forEach((e,i) => { const rank = arr.findIndex(x=>x.d===e.d); res[e.n] = {v:S.answers[e.n].v, ok: e.d===0, pts:(RANKPTS[rank]||10) + (e.d===0?50:0), diff:e.d}; });
+  } else {
+    for(const n of S.joined){ const a=S.answers[n]; const ok = !!a && a.v===it.c;
+      res[n] = {v:a?a.v:null, ok, pts: ok ? 100+Math.round(50*Math.max(0,1-a.ms/(G.time*1000))) : 0}; }
+  }
+  for(const n in res) S.scores[n] = (S.scores[n]||0) + res[n].pts;
+  S.results = res; S.phase = 'reveal'; changed();
+}
+function startQuestion(){ S.phase='question'; S.answers={}; S.results=null; S.qStart=Date.now(); S.deadline=S.qStart+GAMES[S.g].time*1000; changed(); }
+function adminNext(){
+  if(!isHost) return;
+  const last = S.q+1 >= countOf(S,S.g), lastGame = S.g+1 >= GAMES.length;
+  switch(S.phase){
+    case 'lobby': S.phase='intro'; S.g=0; S.q=0; changed(); break;
+    case 'intro': S.q=0; startQuestion(); break;
+    case 'question': reveal(); break;
+    case 'reveal':
+      if(!last){ S.q++; startQuestion(); }
+      else if(lastGame){ S.phase='podium'; S.podium=0; changed(); }
+      else { S.phase='scoreboard'; changed(); }
+      break;
+    case 'scoreboard': S.g++; S.q=0; S.phase='intro'; changed(); break;
+    case 'podium': if(S.podium < S.joined.length){ S.podium++; changed(); } break;
+  }
+}
+function adminReset(){
+  if(!confirmReset){ confirmReset=true; renderAdmin(); setTimeout(()=>{confirmReset=false; renderAdmin()}, 4000); return; }
+  confirmReset=false; const on = onlineNames(); S = newState(); on.forEach(addJoined); addJoined(ADMIN); changed();
+}
+function hostTick(){
+  if(S.phase==='question' && Date.now() >= S.deadline) reveal();
+  const o = onlineNames().join();
+  if(o !== online.join()){ online = onlineNames(); broadcastState(); render(); }
+}
+function becomeHost(){
+  if(net && net.destroy) net.destroy();
+  isHost = true;
+  try{ S = JSON.parse(store.getItem('rsvr-host')); }catch(e){ S = null; }
+  if(!S || S.v!==1) S = newState();
+  addJoined(ADMIN);
+  connStatus = 'starting';
+  net = startHostNet(hostOnMsg, () => { connStatus='ok'; render(); broadcastState(); }, k => { connStatus=k; render(); });
+  setInterval(hostTick, 400);
+  setInterval(broadcastState, 2000);
+  changed();
+}
+
+/* ====================== KLIENT ====================== */
+function clientOnMsg(m){
+  if(!m || m.t!=='state') return;
+  S = m.s; online = m.online || []; lastStateAt = Date.now(); connStatus='ok';
+  if(S.phase==='question') localDeadline = Date.now() + m.rem;
+  render();
+}
+function startClient(){
+  net = startClientNet(clientOnMsg, st => { connStatus = st; render(); }, () => {
+    net.send({t:'hello'}); if(me && me!==ADMIN) net.send({t:'join', name:me});
+  });
+  setInterval(() => {
+    if(isHost) return;
+    net.send({t:'ping', name: me && me!==ADMIN ? me : null});
+    if(connStatus==='ok' && lastStateAt && Date.now()-lastStateAt > 9000){ connStatus='lost'; lastStateAt=0; net.reconnect(); render(); }
+  }, 3000);
+}
+function pick(name){
+  if(name!==ADMIN && online.includes(name) && name!==me) return;
+  me = name; store.setItem('rsvr-me', name); lastKey='';
+  if(name===ADMIN) becomeHost(); else { net.send({t:'join', name}); render(); }
+}
+function answer(v){
+  if(!S || S.phase!=='question' || myAnswer()!==null) return;
+  pending = {k:S.g+'-'+S.q, v};
+  if(isHost) submit(me, v); else net.send({t:'answer', v});
+  render();
+}
+function myAnswer(){
+  if(!S || !me) return null;
+  if(S.answers && S.answers[me]) return S.answers[me].v;
+  if(pending && pending.k===S.g+'-'+S.q) return pending.v;
+  return null;
+}
+
+/* ====================== VISNING ====================== */
+function viewKey(){
+  if(!me) return 'pick|'+online.join()+'|'+(S?1:0);
+  if(!S) return 'wait|'+connStatus;
+  const base = [S.phase,S.g,S.q].join('|');
+  switch(S.phase){
+    case 'lobby': return base+'|'+online.join()+'|'+S.joined.join()+'|'+connStatus;
+    case 'question': return base+'|'+(myAnswer()!==null)+'|'+S.joined.includes(me);
+    case 'reveal': case 'scoreboard': return base+'|'+JSON.stringify(S.scores);
+    case 'podium': return base+'|'+S.podium+'|'+S.joined.join();
+    default: return base;
+  }
+}
+function render(){
+  renderTop(); renderAdmin();
+  const k = viewKey();
+  if(k !== lastKey){
+    const prevPodium = lastKey.startsWith('podium');
+    lastKey = k; $('#main').innerHTML = mainHTML();
+    if(S && S.phase==='podium' && S.podium>=S.joined.length && S.joined.length) confetti();
+    const inp = $('#numin'); if(inp) inp.focus();
+  }
+  renderStatus();
+}
+function renderTop(){
+  const c = $('#conn');
+  const txt = isHost
+    ? ({ok:'🟢 Du er vert – spillet kjører i denne fanen. Ikke lukk den!', starting:'🟡 Starter verten…', dup:'🔴 Verten kjører allerede i en annen fane/PC. Lukk den andre, så prøver jeg igjen…', lost:'🟠 Mistet kontakt med koblingsserveren – prøver igjen…'})[connStatus] || ''
+    : ({ok:'🟢 Tilkoblet', connecting:'🟡 Kobler til…', waiting:'🟡 Venter på at Erik (verten) er på plass…', lost:'🟠 Mistet kontakt – kobler til igjen…'})[connStatus] || '';
+  c.textContent = txt;
+  $('#mebox').innerHTML = me ? `${avatar(me,'sm')} <span>${esc(me)}</span> <a id="switch">bytt profil</a>` : '';
+  const sw = $('#switch'); if(sw) sw.onclick = () => { store.removeItem('rsvr-me'); location.reload(); };
+}
+function mainHTML(){
+  if(!me) return pickHTML();
+  if(!S) return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hei ${esc(me)}! Venter på at Erik starter spillet…</p><div class="bignum">⏳</div>`;
+  if(!S.joined.includes(me) && S.phase!=='lobby') return `<h1>🎄</h1><p class="sub">Kobler deg inn i spillet…</p>`;
+  const G = GAMES[S.g];
+  switch(S.phase){
+    case 'lobby': return lobbyHTML();
+    case 'intro': return `<p class="pill">Spill ${S.g+1} av ${GAMES.length}</p><div class="bignum">${G.icon}</div><h1>${esc(G.title)}</h1>
+      <p class="rules">${esc(G.rules)}</p><p class="sub" style="margin-top:20px">${countOf(S,S.g)} runder · ${G.time} sekunder per runde</p>
+      ${me===ADMIN?'':'<p class="sub">Venter på at Erik starter første runde…</p>'}`;
+    case 'question': return questionHTML();
+    case 'reveal': return revealHTML();
+    case 'scoreboard': return scoreHTML();
+    case 'podium': return podiumHTML();
+  }
+  return '';
+}
+function pickHTML(){
+  return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hvem er du?</p><div class="grid5">${
+    PLAYERS.map(p => { const taken = p!==ADMIN && online.includes(p);
+      return `<button class="pcard ${taken?'taken':''}" data-act="pick" data-name="${esc(p)}">${avatar(p)}<span>${esc(p)}</span>${p===ADMIN?'<small>vert / admin</small>':taken?'<small>allerede inne</small>':''}</button>`; }).join('')
+  }</div>${!S && !isHost ? `<p class="sub">${connStatus==='waiting'?'Erik har ikke startet ennå – du kan velge profil likevel.':'Kobler til…'}</p>`:''}`;
+}
+function lobbyHTML(){
+  const c = CHARS[S.avatars[me]];
+  return `<h1>🎄 Julekvelden 2026</h1><p class="sub">Hei ${esc(me)}! I kveld er du <b>${c.e} ${esc(c.n)}</b>.</p>
+   <div class="grid5">${PLAYERS.map(p => `<div class="pcard" style="cursor:default">${avatar(p, online.includes(p)?'':'off')}<span>${esc(p)}</span><small>${online.includes(p)?'er her ✔':'ikke her'}</small></div>`).join('')}</div>
+   <p class="sub">4 minispill: ${GAMES.map(g=>g.icon+' '+esc(g.title)).join(' · ')}</p>
+   <p class="sub">${me===ADMIN ? 'Del lenken med gutta. Når alle er inne, trykk «Start» nede til høyre.' : 'Venter på at Erik starter…'}</p>`;
+}
+function questionHTML(){
+  const G = GAMES[S.g], it = itemOf(S,S.g,S.q), mine = myAnswer(), locked = mine!==null;
+  const head = `<div class="qhead"><span>${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</span><span id="timer"></span></div>`;
+  if(!S.joined.includes(me)) return head+`<p class="sub">Du blir med fra neste runde.</p><div id="answered"></div>`;
+  let body = '';
+  if(G.id==='timeline'){
+    let tl = '';
+    S.placed.forEach((e,i) => {
+      tl += `<button class="slot ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}>⬇ Plasser her</button>`;
+      tl += `<div class="ev"><b>${e.y}</b><span>${esc(e.t)}</span></div>`;
+    });
+    const n = S.placed.length;
+    tl += `<button class="slot ${mine===n?'chosen':''}" data-act="ans" data-v="${n}" ${locked?'disabled':''}>⬆ Plasser her</button>`;
+    body = `<p class="sub">Hvor på tidslinja hører denne hjemme?</p><div class="evcard">${esc(it.t)}</div><div class="tl">${tl}</div>`;
+  } else if(G.id==='closest'){
+    body = `<div class="qtext">${esc(it.q)}</div>` + (locked
+      ? `<div class="answer">Ditt svar: ${fmt(mine)} ${esc(it.unit)}</div>`
+      : `<div class="numrow"><input id="numin" inputmode="numeric" autocomplete="off" placeholder="Ditt tall"><span>${esc(it.unit)}</span><button class="btn" data-act="num">Svar</button></div>`);
+  } else {
+    body = (G.id==='emoji' ? `<p class="sub">Hvilken julefilm er dette?</p><div class="emoji">${it.q}</div>` : `<div class="qtext">${esc(it.q)}</div>`)
+      + `<div class="opts">${it.a.map((a,i)=>`<button class="opt o${i} ${mine===i?'chosen':''}" data-act="ans" data-v="${i}" ${locked?'disabled':''}>${esc(a)}</button>`).join('')}</div>`;
+  }
+  return head + body + (locked?'<div class="done">✔ Svar registrert – venter på de andre…</div>':'') + '<div id="answered"></div>';
+}
+function answerText(G, it, r){
+  if(r.v===null || r.v===undefined) return '– svarte ikke';
+  if(G.id==='timeline') return r.ok ? 'Riktig plassert! ✅' : 'Feil plass ❌';
+  if(G.id==='closest') return fmt(r.v)+' '+it.unit+(r.ok?' 🎯 BLINK!':` (bom med ${fmt(r.diff)})`);
+  return esc(it.a[r.v]) + (r.ok?' ✅':' ❌');
+}
+function revealHTML(){
+  const G = GAMES[S.g], it = itemOf(S,S.g,S.q), R = S.results || {};
+  let top = '';
+  if(G.id==='timeline'){
+    top = `<div class="answer">${esc(it.t)}: <b>${it.y}</b></div><div class="tl" style="margin-bottom:20px">${S.placed.map(e=>`<div class="ev ${e.t===S.lastPlaced?'new':''}"><b>${e.y}</b><span>${esc(e.t)}</span></div>`).join('')}</div>`;
+  } else if(G.id==='closest'){
+    top = `<div class="qtext" style="font-size:22px">${esc(it.q)}</div><div class="answer">Riktig svar: ${fmt(it.ans)} ${esc(it.unit)}</div>`;
+  } else {
+    top = (G.id==='emoji'?`<div class="emoji">${it.q}</div>`:`<div class="qtext" style="font-size:22px">${esc(it.q)}</div>`)+`<div class="answer">Riktig svar: ${esc(it.a[it.c])}</div>`;
+  }
+  const rows = S.joined.slice().sort((a,b)=>(R[b]?.pts||0)-(R[a]?.pts||0)).map(n => { const r = R[n]||{v:null,pts:0};
+    return `<div class="rrow">${avatar(n,'sm')}<span class="nm">${esc(n)}</span><span class="ans">${G.id==='quiz'||G.id==='emoji'?answerText(G,it,r):esc(answerText(G,it,r))}</span><span class="pts ${r.pts?'':'zero'}">+${r.pts}</span></div>`; }).join('');
+  const last = S.q+1>=countOf(S,S.g);
+  return `<p class="pill">${G.icon} ${esc(G.title)} · Runde ${S.q+1} av ${countOf(S,S.g)}</p>${top}<div class="res">${rows}</div>
+    ${me!==ADMIN?`<p class="sub" style="margin-top:20px">${last?'Det var siste runde i dette spillet!':'Venter på neste runde…'}</p>`:''}`;
+}
+function scoreHTML(){
+  const arr = S.joined.slice().sort((a,b)=>S.scores[b]-S.scores[a]); const max = Math.max(1, ...arr.map(n=>S.scores[n]));
+  return `<p class="pill">Etter spill ${S.g+1} av ${GAMES.length}</p><h1>📊 Stillingen</h1><div class="res">${arr.map((n,i)=>`
+    <div class="rrow"><span style="font-weight:800;width:26px">${i+1}.</span>${avatar(n,'sm')}<span class="nm">${esc(n)}</span>
+    <span class="ans"><div class="bar" style="width:${Math.round(100*S.scores[n]/max)}%"></div></span><span class="pts">${S.scores[n]}</span></div>`).join('')}</div>
+    <p class="sub" style="margin-top:20px">Neste: ${GAMES[S.g+1].icon} ${esc(GAMES[S.g+1].title)}</p>`;
+}
+function podiumHTML(){
+  const asc = S.joined.slice().sort((a,b)=>(S.scores[a]-S.scores[b]) || a.localeCompare(b));
+  const n = asc.length, desc = asc.slice().reverse();
+  const shown = p => asc.indexOf(p) < S.podium;
+  const place = p => 1 + S.joined.filter(x => S.scores[x] > S.scores[p]).length;
+  const who = p => !p ? '' : shown(p)
+    ? `<div class="who reveal">${avatar(p,'lg')}<span class="nm">${esc(p)}</span><span class="sc">${S.scores[p]} poeng</span></div>`
+    : `<div class="who hidden"><span class="q">❔</span></div>`;
+  const col = (p, cls, label) => `<div class="pcol">${who(p)}<div class="pblock ${cls}">${p && shown(p) ? place(p) : label}</div></div>`;
+  const rest = desc.slice(3).map(p => shown(p) ? `<div class="rrow reveal" style="min-width:220px">${avatar(p,'sm')}<span class="nm">${place(p)}. ${esc(p)}</span><span class="pts">${S.scores[p]}</span></div>` : `<div class="rrow" style="min-width:220px;opacity:.4">❔ ${desc.indexOf(p)+1}. plass</div>`).join('');
+  const done = S.podium >= n && n>0;
+  return `<h1>🏆 Premieutdeling</h1><p class="sub">${S.podium===0?'🥁 Hvem vinner Julekvelden 2026?':done?'':'Vi avslører fra bunnen og opp…'}</p>
+    <div class="podium">${col(desc[1],'p2','2')}${col(desc[0],'p1','1')}${col(desc[2],'p3','3')}</div>
+    ${rest?`<div class="rest">${rest}</div>`:''}
+    ${done?`<div class="winner">🎉 Gratulerer, ${esc(desc[0])}! 🎉<br><span style="font-size:20px;color:var(--mut)">God jul, alle sammen! 🎄</span></div>`:''}`;
+}
+function renderStatus(){
+  const t = $('#timer');
+  if(t && S && S.phase==='question'){ const r = Math.max(0, Math.ceil((localDeadline-Date.now())/1000)); t.textContent = r+'s'; t.classList.toggle('urgent', r<=5); }
+  const a = $('#answered');
+  if(a && S && S.phase==='question'){
+    const html = S.joined.map(n => `<div class="who ${S.answers[n]?'yes':''}">${avatar(n,'sm'+(online.includes(n)?'':' off'))}<span>${esc(n)}</span></div>`).join('');
+    if(a.innerHTML !== html) a.innerHTML = html;
+  }
+}
+function renderAdmin(){
+  const bar = $('#adminbar');
+  if(!(isHost && S)){ bar.style.display='none'; return; }
+  bar.style.display='flex';
+  const last = S.q+1 >= countOf(S,S.g), lastGame = S.g+1 >= GAMES.length;
+  let label = '', info = '';
+  switch(S.phase){
+    case 'lobby': label='Start spillkvelden ▶'; info=`${online.length} av ${PLAYERS.length} er inne`; break;
+    case 'intro': label='Start første runde ▶'; info=`Spill ${S.g+1}: ${GAMES[S.g].title}`; break;
+    case 'question': { const on = S.joined.filter(n=>online.includes(n)); label='Stopp og vis fasit ⏹'; info=`${Object.keys(S.answers).length} av ${S.joined.length} har svart (fasit vises automatisk når alle har svart eller tida er ute)`; break; }
+    case 'reveal': label = !last ? 'Neste runde ▶' : lastGame ? 'Til premieutdelingen 🏆' : 'Vis stillingen 📊'; info=`Runde ${S.q+1}/${countOf(S,S.g)}`; break;
+    case 'scoreboard': label=`Neste spill: ${GAMES[S.g+1].title} ▶`; break;
+    case 'podium': label = S.podium < S.joined.length ? `Avslør ${S.joined.length-S.podium}. plass 🥁` : ''; info='Premieutdeling'; break;
+  }
+  bar.innerHTML = `<div class="info"><b style="color:var(--gold)">🛠 Admin</b> · ${esc(info)}</div><div class="right">
+    <button class="btn ghost" data-act="reset">${confirmReset?'Sikker? Trykk igjen for å nullstille':'Nullstill'}</button>
+    ${label?`<button class="btn" data-act="next">${esc(label)}</button>`:''}</div>`;
+}
+function confetti(){
+  const em = ['🎉','✨','⭐','🎊','❄️','🎄'];
+  for(let i=0;i<60;i++){ const s=document.createElement('span'); s.className='conf'; s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+'vw'; s.style.animationDelay=Math.random()*2+'s'; s.style.animationDuration=(2.5+Math.random()*2)+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 7000); }
+}
+
+/* ====================== HENDELSER ====================== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  const act = b.dataset.act;
+  if(act==='pick') pick(b.dataset.name);
+  else if(act==='ans') answer(Number(b.dataset.v));
+  else if(act==='num') submitNum();
+  else if(act==='next') adminNext();
+  else if(act==='reset') adminReset();
+});
+document.addEventListener('keydown', e => { if(e.key==='Enter' && e.target.id==='numin') submitNum(); });
+function submitNum(){
+  const inp = $('#numin'); if(!inp) return;
+  const v = Number(inp.value.replace(/\s/g,'').replace(',', '.'));
+  if(!inp.value.trim() || !Number.isFinite(v)){ inp.style.borderColor='var(--bad)'; return; }
+  answer(v);
+}
+setInterval(renderStatus, 250);
+
+/* snø */
+(function(){ const s=$('#snow'); for(let i=0;i<40;i++){ const f=document.createElement('span'); f.textContent=Math.random()<.5?'❄':'•';
+  f.style.left=Math.random()*100+'vw'; f.style.fontSize=(8+Math.random()*14)+'px'; f.style.animationDuration=(8+Math.random()*12)+'s'; f.style.animationDelay=(-Math.random()*20)+'s'; s.appendChild(f);} })();
+
+/* start */
+if(typeof Peer==='undefined' && !TEST){ document.getElementById('main').innerHTML='<h1>😬</h1><p class="sub">Klarte ikke laste nettverksbiblioteket. Sjekk nettforbindelsen og last siden på nytt.</p>'; }
+else if(me===ADMIN) becomeHost(); else startClient();
+render();
+</script>
+</body>
+</html>
