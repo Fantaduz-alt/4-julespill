@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julekvelden 2026 🎄</title>
+<title>Julekvelden 2026 – runde 2 🎄</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -112,54 +112,54 @@ const ICE = {iceServers:[
   {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
 
 /* ====================== SPILLDATA (ikke kikk, Erik!) ====================== */
-const TL_ANCHOR = {t:'«Stille natt» framføres for første gang', y:1818};
+const TL_ANCHOR = {t:'Charles Dickens gir ut «Et juleeventyr»', y:1843};
 const TL_EVENTS = [
-  {t:'Verdens første julekort sendes i England', y:1843},
-  {t:'Sangen «Jingle Bells» blir utgitt', y:1857},
-  {t:'Det første juletreet med elektriske lys tennes', y:1882},
-  {t:'Julevåpenhvilen mellom soldatene under første verdenskrig', y:1914},
-  {t:'Coca-Colas rødkledde julenisse dukker opp i reklame', y:1931},
-  {t:'Oslo sender juletre til London for første gang', y:1947},
-  {t:'NORAD begynner å «spore» julenissen', y:1955},
-  {t:'«Grevinnen og hovmesteren» spilles inn', y:1963},
-  {t:'«Tre nøtter til Askepott» har premiere', y:1973},
-  {t:'«Jul i Skomakergata» vises for første gang på NRK', y:1979},
-  {t:'Wham! slipper «Last Christmas»', y:1984},
-  {t:'Mariah Carey slipper «All I Want for Christmas Is You»', y:1994},
-  {t:'«Jul i Blåfjell» går som NRK-julekalender', y:1999},
+  {t:'Julemarkedet i Nürnberg nevnes for første gang i skriftlige kilder', y:1628},
+  {t:'Den kjente teksten til «O Tannenbaum» skrives', y:1824},
+  {t:'«Jeg er så glad hver julekveld» blir til', y:1859},
+  {t:'Balletten «Nøtteknekkeren» har premiere', y:1892},
+  {t:'Reinsdyret Rudolf blir skapt – som reklamehefte for et varehus', y:1939},
+  {t:'Bing Crosby synger «White Christmas» for første gang', y:1942},
+  {t:'«Jingle Bell Rock» blir utgitt', y:1957},
+  {t:'Astronautene på Apollo 8 sender julehilsen fra månen', y:1968},
+  {t:'José Feliciano slipper «Feliz Navidad»', y:1970},
+  {t:'The Pogues slipper «Fairytale of New York»', y:1987},
+  {t:'Coca-Colas julebiler («Holidays are coming») ruller for første gang på TV', y:1995},
+  {t:'«Love Actually» har premiere', y:2003},
+  {t:'«Snøfall» går som NRK-julekalender', y:2016},
 ];
 const TL_ROUNDS = 7;
 const GAMES = [
   {id:'timeline', title:'Juletidslinjen', icon:'📜', time:30,
-   rules:'«Rett skal være rett»-style! Du får en julehendelse. Plasser den på riktig sted på tidslinja. Riktig plassering gir 100 poeng. Tidslinja vokser for hver runde – og blir vanskeligere!'},
+   rules:'«Rett skal være rett»-style – nå med helt nye hendelser! Plasser hendelsen riktig på tidslinja. Riktig gir 100 poeng. Tidslinja vokser for hver runde.'},
   {id:'quiz', title:'Julequiz', icon:'❓', time:20,
-   rules:'Fire svaralternativer. Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
+   rules:'Jul rundt i verden! Riktig svar gir 100 poeng, pluss opptil 50 bonuspoeng for å være rask.',
    items:[
-    {q:'Hvor i London står juletreet som Oslo sender hvert år?', a:['Piccadilly Circus','Trafalgar Square','Hyde Park','Covent Garden'], c:1},
-    {q:'Hvilken dato feires Luciadagen?', a:['1. desember','6. desember','13. desember','21. desember'], c:2},
-    {q:'Hvilket land har vi skikken med juletre i stua fra?', a:['England','Tyskland','Sverige','USA'], c:1},
-    {q:'Hvilken finsk by kaller seg julenissens offisielle hjemby?', a:['Helsingfors','Oulu','Tammerfors','Rovaniemi'], c:3},
-    {q:'Hvem komponerte «Nøtteknekkeren»?', a:['Tsjajkovskij','Mozart','Grieg','Bach'], c:0},
-    {q:'Hva heter hovmesteren i «Grevinnen og hovmesteren»?', a:['Charles','William','James','Henry'], c:2},
+    {q:'I hvilket land er det blitt en juletradisjon å spise KFC?', a:['USA','Japan','Sør-Korea','Australia'], c:1},
+    {q:'Hvor mange julesveiner finnes i islandsk juletradisjon?', a:['7','9','12','13'], c:3},
+    {q:'Hvilken helgen er julenissen inspirert av?', a:['Sankt Hans','Sankt Olav','Sankt Nikolas','Sankt Patrick'], c:2},
+    {q:'Hvem ser millioner av svensker på TV kl. 15 på julaften?', a:['Donald Duck','Mikke Mus','Karlsson på taket','Pippi Langstrømpe'], c:0},
+    {q:'Hva er Krampus i alpin juletradisjon?', a:['En julekake','En hornet skapning som straffer slemme barn','En julesang','Nissens hest'], c:1},
+    {q:'Hva er pinnekjøtt laget av?', a:['Svineribbe','Lammeribbe','Storfe','Reinsdyr'], c:1},
    ]},
   {id:'closest', title:'Nærmest vinner', icon:'🎯', time:30,
    rules:'Gjett et tall! Nærmest får 100 poeng, nest nærmest 60, så 30 og 15. Treffer du blink får du 50 i bonus.',
    items:[
-    {q:'Hvor mange gaver får man totalt i sangen «The Twelve Days of Christmas»?', ans:364, unit:'gaver'},
-    {q:'Hvor mange minutter er det fra lille julaften kl. 00:00 til julaften kl. 17:00?', ans:2460, unit:'minutter'},
-    {q:'Det første julekortet ble sendt i 1843. Hvor mange år er det siden i år (2026)?', ans:183, unit:'år'},
-    {q:'Omtrent hvor mange innbyggere har Rovaniemi, julenissens «hjemby»?', ans:65000, unit:'innbyggere'},
-    {q:'Hvor mange km er det i luftlinje fra Oslo til Rovaniemi?', ans:1044, unit:'km'},
+    {q:'Omtrent hvor mange minutter er sola over horisonten i Oslo på årets korteste dag?', ans:354, unit:'minutter'},
+    {q:'Hvor mange km er det i luftlinje fra Oslo til Nordpolen?', ans:3345, unit:'km'},
+    {q:'Hvor mange km er det rundt jorda langs ekvator (en lang natt for nissen)?', ans:40075, unit:'km'},
+    {q:'Hvor mange sekunder er det i hele desember?', ans:2678400, unit:'sekunder'},
+    {q:'Hvor mange dager er det fra julaften i år til sankthansaften neste sommer?', ans:181, unit:'dager'},
    ]},
   {id:'emoji', title:'Emoji-julefilm', icon:'🎬', time:20,
-   rules:'Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
+   rules:'Nye filmer! Hvilken julefilm beskriver emojiene? 100 poeng for riktig, pluss opptil 50 for fart.',
    items:[
-    {q:'🏠👦🏼✈️👨‍👩‍👧‍👦😱', a:['Love Actually','Familien Griswolds julekaos','Alene hjemme','Jul i Blåfjell'], c:2},
-    {q:'🌰🌰🌰👸🐴❄️', a:['Snødronningen','Tre nøtter til Askepott','Frost','Reisen til Julestjernen'], c:1},
-    {q:'🧝‍♂️📏🗽🎅', a:['Polarekspressen','Grinchen','Arthur Christmas','Elf'], c:3},
-    {q:'💚😠🎄🏔️🐶', a:['Grinchen','Shrek','Krampus','Elf'], c:0},
-    {q:'🚂❄️🔔🎅🧒', a:['Harry Potter','Snowpiercer','Polarekspressen','Arthur Christmas'], c:2},
-    {q:'💥🏢🎄👮‍♂️🦶', a:['Speed','Die Hard','Lethal Weapon','Love Actually'], c:1},
+    {q:'🏡🔄🏡🇬🇧🇺🇸💕', a:['Love Actually','The Holiday','Notting Hill','Bridget Jones'], c:1},
+    {q:'💀🎃➡️🎄🎅', a:['Corpse Bride','Coco','The Nightmare Before Christmas','Beetlejuice'], c:2},
+    {q:'🍺🎅🦹‍♂️🏬💰', a:['Bad Santa','Die Hard','The Grinch','Fred Claus'], c:0},
+    {q:'👨‍👧🧸🦸‍♂️🏃‍♂️💨🎄', a:['Home Alone 2','Kindergarten Cop','Jingle All the Way','The Santa Clause'], c:2},
+    {q:'💘🇬🇧🪧🕺🎄', a:['The Holiday','Love Actually','About Time','Last Christmas'], c:1},
+    {q:'🔨👨‍🔧🔄🎅🎁🇳🇴', a:['Reisen til Julestjernen','Snekker Andersen og Julenissen','Jul i Blåfjell','Tre nøtter til Askepott'], c:1},
    ]},
 ];
 const RANKPTS = [100,60,30,15,10];
@@ -258,7 +258,7 @@ const connName = {}, lastSeen = {};
 function newState(){
   const av = shuffle([0,1,2,3,4]); const avatars = {};
   PLAYERS.forEach((p,i) => avatars[p] = av[i]);
-  return {v:1, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
+  return {v:2, avatars, joined:[], scores:{}, phase:'lobby', g:0, q:0,
     tlOrder: shuffle(TL_EVENTS.map((_,i)=>i)).slice(0,TL_ROUNDS), placed:[TL_ANCHOR],
     answers:{}, results:null, deadline:0, qStart:0, podium:0, lastPlaced:null};
 }
@@ -272,7 +272,7 @@ function hostDropConn(cid){ delete connName[cid]; delete lastSeen[cid]; if(isHos
 function stateMsg(){ return {t:'state', s:S, online:onlineNames(), rem: S.phase==='question' ? S.deadline-Date.now() : 0}; }
 function broadcastState(){ if(net) net.broadcast(stateMsg()); }
 function changed(){
-  try{ store.setItem('rsvr-host', JSON.stringify(S)); }catch(e){}
+  try{ store.setItem('rsvr-host-v2', JSON.stringify(S)); }catch(e){}
   broadcastState(); online = onlineNames();
   if(S.phase==='question') localDeadline = S.deadline;
   render();
@@ -347,8 +347,8 @@ function hostTick(){
 function becomeHost(){
   if(net && net.destroy) net.destroy();
   isHost = true;
-  try{ S = JSON.parse(store.getItem('rsvr-host')); }catch(e){ S = null; }
-  if(!S || S.v!==1) S = newState();
+  try{ S = JSON.parse(store.getItem('rsvr-host-v2')); }catch(e){ S = null; }
+  if(!S || S.v!==2) S = newState();
   addJoined(ADMIN);
   connStatus = 'starting';
   net = startHostNet(hostOnMsg, () => { connStatus='ok'; render(); broadcastState(); }, k => { connStatus=k; render(); });
